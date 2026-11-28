@@ -4,13 +4,13 @@
 
 Download **ChudOS.dll**, close Gorilla Tag, and replace your existing ChudOS DLL in BepInEx/plugins. Keep only one installed copy.
 
-## Tag settings from the screenshot
+## Tag settings
 
-For the extended-reach tag behavior shown in the screenshot, select:
+For extended-reach tag behavior, select:
 - **Modded Tag Guard: OFF**
 - **Tag Method: Extended Reach**
 
-The guard is OFF in the screenshot, not ON. With the guard enabled, tag tools require a private MODDED room. Extended Reach changes the tag method; room/game-mode requirements, tag eligibility, host limitations and server validation still apply. These settings do not guarantee every tag tool will work in every room. Use tag tools in agreed private sessions and take responsibility for your settings.
+With the guard enabled, tag tools require a private MODDED room. Extended Reach changes the tag method; room/game-mode requirements, tag eligibility, host limitations and server validation still apply. These settings do not guarantee every tag tool will work in every room. Use tag tools in agreed private sessions and take responsibility for your settings.
 
 ## Changes since 0.1.6 Beta
 
