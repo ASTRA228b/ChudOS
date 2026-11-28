@@ -15,6 +15,7 @@ namespace ChudOS.Mods.Spammers;
 
 public static class ThrowableSpam
 {
+    private static readonly CallWindow Throws = new(4, 1f);
     private static SnowballThrowable? selected, owned;
     private static SnowballMaker? maker;
     private static string kind = "", selectedId = "", resolutionMessage = "Throwable data is not ready yet.";
@@ -97,7 +98,7 @@ public static class ThrowableSpam
             resolutionMessage = "The throwable material mapping is not ready yet.";
             return;
         }
-        if (PhotonNetwork.InRoom && !NetworkSafety.TryRPC()) { resolutionMessage = "Waiting for the shared network request budget."; return; }
+        if (PhotonNetwork.InRoom && !Throws.TryTake(Time.unscaledTime)) { resolutionMessage = "Waiting for the throwable request budget."; return; }
         if (maker.TryCreateSnowball(material, out var throwable) && throwable != null)
         {
             owned = throwable;
@@ -168,6 +169,7 @@ public static class ThrowableSpam
     internal static void Reset()
     {
         if (owned != null) owned.SetSnowballActiveLocal(false);
+        Throws.Reset();
         owned = selected = null;
         maker = null;
         owner = null;

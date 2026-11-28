@@ -1,0 +1,812 @@
+{
+  "version": "0.1.7-beta.4",
+  "existingButtonsPreserved": 612,
+  "addedButtonsAndFeatures": 153,
+  "registeredButtons": 765,
+  "premadeModels": 33,
+  "embeddedCountryFlags": 15,
+  "additionsByCategory": {
+    "Detected": 10,
+    "Fun": 11,
+    "Holdables": 10,
+    "Macros": 10,
+    "Main": 10,
+    "Movement": 10,
+    "OP": 10,
+    "Player": 10,
+    "Rig": 10,
+    "Room": 10,
+    "Safety": 10,
+    "Settings": 12,
+    "Soundboard": 10,
+    "Spammers": 10,
+    "Visuals": 10
+  },
+  "validation": {
+    "catalogBrowserProtocolAudioAndRegistrationChecks": 858,
+    "tagLifecycleStubChecks": 14,
+    "recognitionLifecycleChecks": 38,
+    "liveUnityOrTwoClientTested": false
+  },
+  "networkedHoldables": {
+    "defaultEnabled": false,
+    "updateHzMaximum": 4,
+    "partsPerVisualModelMaximum": 24,
+    "remotePlayersMaximum": 16,
+    "customBundles": "Matching model must be loaded locally; no asset transfers.",
+    "streams": "Visual models only; camera feeds and audio are not transmitted."
+  },
+  "reportedFixes": [
+    "Own report button can be hidden while its scoreboard line remains a valid detection anchor.",
+    "Throwable emissions have an independent bounded request budget.",
+    "Headset recognition includes compound wake-word commands.",
+    "GUI window callbacks use a cached snapshot to allow safe window registration changes."
+  ],
+  "additions": [
+    {
+      "name": "Defensive Touch Tag",
+      "category": "Detected",
+      "source": "Mods/Expansion/TagStudio.cs"
+    },
+    {
+      "name": "Infection Route Coach",
+      "category": "Detected",
+      "source": "Mods/Expansion/TagStudio.cs"
+    },
+    {
+      "name": "PaintBrawl Aim Assist",
+      "category": "Detected",
+      "source": "Mods/Expansion/TagStudio.cs"
+    },
+    {
+      "name": "PaintBrawl Shot Predictor",
+      "category": "Detected",
+      "source": "Mods/Expansion/TagStudio.cs"
+    },
+    {
+      "name": "Round-Start Tag Scheduler",
+      "category": "Detected",
+      "source": "Mods/Expansion/TagStudio.cs"
+    },
+    {
+      "name": "Selected-Player Tag Queue",
+      "category": "Detected",
+      "source": "Mods/Expansion/TagStudio.cs"
+    },
+    {
+      "name": "Tag All Except",
+      "category": "Detected",
+      "source": "Mods/Expansion/TagStudio.cs"
+    },
+    {
+      "name": "Tag Attempt Monitor",
+      "category": "Detected",
+      "source": "Mods/Expansion/TagStudio.cs"
+    },
+    {
+      "name": "Tag Cooldown HUD",
+      "category": "Detected",
+      "source": "Mods/Expansion/TagStudio.cs"
+    },
+    {
+      "name": "Touch Tag",
+      "category": "Detected",
+      "source": "Mods/Expansion/TagStudio.cs"
+    },
+    {
+      "name": "Asteroid Dodge",
+      "category": "Fun",
+      "source": "Mods/Expansion/ActivityButtons.cs"
+    },
+    {
+      "name": "Comet Squash",
+      "category": "Fun",
+      "source": "Mods/Expansion/ActivityButtons.cs"
+    },
+    {
+      "name": "Constellation Connect",
+      "category": "Fun",
+      "source": "Mods/Expansion/ActivityButtons.cs"
+    },
+    {
+      "name": "Domino Puzzle Challenges",
+      "category": "Fun",
+      "source": "Mods/Expansion/PracticeGames.cs"
+    },
+    {
+      "name": "Gravity Billiards",
+      "category": "Fun",
+      "source": "Mods/Expansion/PracticeGames.cs"
+    },
+    {
+      "name": "Gravity Golf",
+      "category": "Fun",
+      "source": "Mods/Expansion/ActivityButtons.cs"
+    },
+    {
+      "name": "Hand Maze",
+      "category": "Fun",
+      "source": "Mods/Expansion/PracticeGames.cs"
+    },
+    {
+      "name": "Laser Harp",
+      "category": "Fun",
+      "source": "Mods/Expansion/PracticeGames.cs"
+    },
+    {
+      "name": "Meteor Defense",
+      "category": "Fun",
+      "source": "Mods/Expansion/ActivityButtons.cs"
+    },
+    {
+      "name": "Target Pop",
+      "category": "Fun",
+      "source": "Mods/Expansion/ActivityButtons.cs"
+    },
+    {
+      "name": "Tetherball",
+      "category": "Fun",
+      "source": "Mods/Expansion/PracticeGames.cs"
+    },
+    {
+      "name": "Dice Pair",
+      "category": "Holdables",
+      "source": "Mods/Expansion/ActivityButtons.cs"
+    },
+    {
+      "name": "Fidget Spinner",
+      "category": "Holdables",
+      "source": "Mods/Expansion/ActivityButtons.cs"
+    },
+    {
+      "name": "Glow Sticks",
+      "category": "Holdables",
+      "source": "Mods/Expansion/ActivityButtons.cs"
+    },
+    {
+      "name": "Hourglass",
+      "category": "Holdables",
+      "source": "Mods/Expansion/ActivityButtons.cs"
+    },
+    {
+      "name": "Kite",
+      "category": "Holdables",
+      "source": "Mods/Expansion/ActivityButtons.cs"
+    },
+    {
+      "name": "Lava Lamp",
+      "category": "Holdables",
+      "source": "Mods/Expansion/ActivityButtons.cs"
+    },
+    {
+      "name": "Magic 8-Ball",
+      "category": "Holdables",
+      "source": "Mods/Expansion/ActivityButtons.cs"
+    },
+    {
+      "name": "Newtons Cradle",
+      "category": "Holdables",
+      "source": "Mods/Expansion/ActivityButtons.cs"
+    },
+    {
+      "name": "Pinwheel",
+      "category": "Holdables",
+      "source": "Mods/Expansion/ActivityButtons.cs"
+    },
+    {
+      "name": "Slinky",
+      "category": "Holdables",
+      "source": "Mods/Expansion/ActivityButtons.cs"
+    },
+    {
+      "name": "Format Exporter",
+      "category": "Macros",
+      "source": "Mods/Expansion/MacroStudio.cs"
+    },
+    {
+      "name": "Integrity Checker",
+      "category": "Macros",
+      "source": "Mods/Expansion/MacroStudio.cs"
+    },
+    {
+      "name": "Keyframe Markers",
+      "category": "Macros",
+      "source": "Mods/Expansion/MacroStudio.cs"
+    },
+    {
+      "name": "Lap Analytics",
+      "category": "Macros",
+      "source": "Mods/Expansion/MacroStudio.cs"
+    },
+    {
+      "name": "Macro Playlists",
+      "category": "Macros",
+      "source": "Mods/Expansion/MacroStudio.cs"
+    },
+    {
+      "name": "Macro Route Camera",
+      "category": "Macros",
+      "source": "Mods/Expansion/MacroStudio.cs"
+    },
+    {
+      "name": "Mirrored Macro Copies",
+      "category": "Macros",
+      "source": "Mods/Expansion/MacroStudio.cs"
+    },
+    {
+      "name": "Reversed Macro Copies",
+      "category": "Macros",
+      "source": "Mods/Expansion/MacroStudio.cs"
+    },
+    {
+      "name": "Sound Marker Event Tracks",
+      "category": "Macros",
+      "source": "Mods/Expansion/MacroStudio.cs"
+    },
+    {
+      "name": "Transition Blending",
+      "category": "Macros",
+      "source": "Mods/Expansion/MacroStudio.cs"
+    },
+    {
+      "name": "Controls Cheat Sheet",
+      "category": "Main",
+      "source": "Mods/Expansion/Beta4Dashboard.cs"
+    },
+    {
+      "name": "Dependency Inspector",
+      "category": "Main",
+      "source": "Mods/Expansion/Beta4Dashboard.cs"
+    },
+    {
+      "name": "Local Mod Activity Log",
+      "category": "Main",
+      "source": "Mods/Expansion/Beta4Dashboard.cs"
+    },
+    {
+      "name": "Plugin Conflict Viewer",
+      "category": "Main",
+      "source": "Mods/Expansion/Beta4Dashboard.cs"
+    },
+    {
+      "name": "Quick Favorites Wheel",
+      "category": "Main",
+      "source": "Mods/Expansion/Beta4Dashboard.cs"
+    },
+    {
+      "name": "Recent Mods",
+      "category": "Main",
+      "source": "Mods/Expansion/Beta4Dashboard.cs"
+    },
+    {
+      "name": "Search Filters",
+      "category": "Main",
+      "source": "Mods/Expansion/Beta4Dashboard.cs"
+    },
+    {
+      "name": "Session Dashboard",
+      "category": "Main",
+      "source": "Mods/Expansion/Beta4Dashboard.cs"
+    },
+    {
+      "name": "Support Report Exporter",
+      "category": "Main",
+      "source": "Mods/Expansion/Beta4Dashboard.cs"
+    },
+    {
+      "name": "Whats New",
+      "category": "Main",
+      "source": "Mods/Expansion/Beta4Dashboard.cs"
+    },
+    {
+      "name": "AirGrab Control",
+      "category": "Movement",
+      "source": "Mods/Expansion/NativeGadgetControls.cs"
+    },
+    {
+      "name": "AirJuke Control",
+      "category": "Movement",
+      "source": "Mods/Expansion/NativeGadgetControls.cs"
+    },
+    {
+      "name": "Extendo Stilts",
+      "category": "Movement",
+      "source": "Mods/Expansion/NativeGadgetControls.cs"
+    },
+    {
+      "name": "Feather Fall",
+      "category": "Movement",
+      "source": "Mods/Expansion/NativeGadgetControls.cs"
+    },
+    {
+      "name": "Motorized Stilts",
+      "category": "Movement",
+      "source": "Mods/Expansion/NativeGadgetControls.cs"
+    },
+    {
+      "name": "Rope Winch Ride",
+      "category": "Movement",
+      "source": "Mods/Expansion/NativeGadgetControls.cs"
+    },
+    {
+      "name": "SuperTag Yo-Yo Control",
+      "category": "Movement",
+      "source": "Mods/Expansion/NativeGadgetControls.cs"
+    },
+    {
+      "name": "SuperTag Zipline Control",
+      "category": "Movement",
+      "source": "Mods/Expansion/NativeGadgetControls.cs"
+    },
+    {
+      "name": "Tentacle Control",
+      "category": "Movement",
+      "source": "Mods/Expansion/NativeGadgetControls.cs"
+    },
+    {
+      "name": "Thruster Control",
+      "category": "Movement",
+      "source": "Mods/Expansion/NativeGadgetControls.cs"
+    },
+    {
+      "name": "Block Bridge Builder",
+      "category": "OP",
+      "source": "Mods/Expansion/BuilderTools.cs"
+    },
+    {
+      "name": "Block Edit Gun",
+      "category": "OP",
+      "source": "Mods/Expansion/BuilderTools.cs"
+    },
+    {
+      "name": "Block Stair Builder",
+      "category": "OP",
+      "source": "Mods/Expansion/BuilderTools.cs"
+    },
+    {
+      "name": "Block Wall Builder",
+      "category": "OP",
+      "source": "Mods/Expansion/BuilderTools.cs"
+    },
+    {
+      "name": "Builder Blueprint Workshop",
+      "category": "OP",
+      "source": "Mods/Expansion/BuilderTools.cs"
+    },
+    {
+      "name": "Elevator Director",
+      "category": "OP",
+      "source": "Mods/Expansion/NativeSceneTools.cs"
+    },
+    {
+      "name": "Hit Target Director",
+      "category": "OP",
+      "source": "Mods/Expansion/NativeSceneTools.cs"
+    },
+    {
+      "name": "Lava Round Director",
+      "category": "OP",
+      "source": "Mods/Expansion/NativeSceneTools.cs"
+    },
+    {
+      "name": "PaintBrawl Match Director",
+      "category": "OP",
+      "source": "Mods/Expansion/NativeSceneTools.cs"
+    },
+    {
+      "name": "Place Block Gun",
+      "category": "OP",
+      "source": "Mods/Expansion/BuilderTools.cs"
+    },
+    {
+      "name": "Line-of-Sight Indicator",
+      "category": "Player",
+      "source": "Mods/Expansion/PlayerStudy.cs"
+    },
+    {
+      "name": "Local Player Notes",
+      "category": "Player",
+      "source": "Mods/Expansion/PlayerStudy.cs"
+    },
+    {
+      "name": "Player Bookmarks",
+      "category": "Player",
+      "source": "Mods/Expansion/PlayerStudy.cs"
+    },
+    {
+      "name": "Player Movement Heatmap",
+      "category": "Player",
+      "source": "Mods/Expansion/PlayerStudy.cs"
+    },
+    {
+      "name": "Player Pose Snapshot",
+      "category": "Player",
+      "source": "Mods/Expansion/PlayerStudy.cs"
+    },
+    {
+      "name": "Player Scale Labels",
+      "category": "Player",
+      "source": "Mods/Expansion/PlayerStudy.cs"
+    },
+    {
+      "name": "Proximity Audio Rules",
+      "category": "Player",
+      "source": "Mods/Expansion/PlayerStudy.cs"
+    },
+    {
+      "name": "Relative Velocity Arrows",
+      "category": "Player",
+      "source": "Mods/Expansion/PlayerStudy.cs"
+    },
+    {
+      "name": "Tag Threat Compass",
+      "category": "Player",
+      "source": "Mods/Expansion/PlayerStudy.cs"
+    },
+    {
+      "name": "Team Roster Overlay",
+      "category": "Player",
+      "source": "Mods/Expansion/PlayerStudy.cs"
+    },
+    {
+      "name": "Body Pose Recorder",
+      "category": "Rig",
+      "source": "Mods/Expansion/RigStudio.cs"
+    },
+    {
+      "name": "Distance-Driven Rig Morph",
+      "category": "Rig",
+      "source": "Mods/Expansion/RigStudio.cs"
+    },
+    {
+      "name": "Gesture Emote Bindings",
+      "category": "Rig",
+      "source": "Mods/Expansion/RigStudio.cs"
+    },
+    {
+      "name": "Gesture Puppet",
+      "category": "Rig",
+      "source": "Mods/Expansion/RigStudio.cs"
+    },
+    {
+      "name": "Hand-Tethered Rig",
+      "category": "Rig",
+      "source": "Mods/Expansion/RigStudio.cs"
+    },
+    {
+      "name": "Inferred Body Tracking",
+      "category": "Rig",
+      "source": "Mods/Expansion/RigStudio.cs"
+    },
+    {
+      "name": "Local Motion Capture Export",
+      "category": "Rig",
+      "source": "Mods/Expansion/RigStudio.cs"
+    },
+    {
+      "name": "Pose Blender",
+      "category": "Rig",
+      "source": "Mods/Expansion/RigStudio.cs"
+    },
+    {
+      "name": "Pose Echo Stack",
+      "category": "Rig",
+      "source": "Mods/Expansion/RigStudio.cs"
+    },
+    {
+      "name": "Spring Body",
+      "category": "Rig",
+      "source": "Mods/Expansion/RigStudio.cs"
+    },
+    {
+      "name": "ChudOS Ready Check",
+      "category": "Room",
+      "source": "Mods/Expansion/Beta4Dashboard.cs"
+    },
+    {
+      "name": "Connection Quality Monitor",
+      "category": "Room",
+      "source": "Mods/Expansion/Beta4Dashboard.cs"
+    },
+    {
+      "name": "Elevator Arrival Alert",
+      "category": "Room",
+      "source": "Mods/Expansion/Beta4Dashboard.cs"
+    },
+    {
+      "name": "Host Migration History",
+      "category": "Room",
+      "source": "Mods/Expansion/Beta4Dashboard.cs"
+    },
+    {
+      "name": "Map Loading Monitor",
+      "category": "Room",
+      "source": "Mods/Expansion/Beta4Dashboard.cs"
+    },
+    {
+      "name": "Mode Capability Panel",
+      "category": "Room",
+      "source": "Mods/Expansion/Beta4Dashboard.cs"
+    },
+    {
+      "name": "Ping History Graph",
+      "category": "Room",
+      "source": "Mods/Expansion/ActivityButtons.cs"
+    },
+    {
+      "name": "Session Event Timeline",
+      "category": "Room",
+      "source": "Mods/Expansion/Beta4Dashboard.cs"
+    },
+    {
+      "name": "Shared Waypoints",
+      "category": "Room",
+      "source": "Mods/Expansion/Beta4Dashboard.cs"
+    },
+    {
+      "name": "Zone Population Panel",
+      "category": "Room",
+      "source": "Mods/Expansion/Beta4Dashboard.cs"
+    },
+    {
+      "name": "Audio Peak Limiter",
+      "category": "Safety",
+      "source": "Mods/Expansion/SafetyLab.cs"
+    },
+    {
+      "name": "Block Overload Recovery",
+      "category": "Safety",
+      "source": "Mods/Expansion/SafetyLab.cs"
+    },
+    {
+      "name": "Experimental Readiness Check",
+      "category": "Safety",
+      "source": "Mods/Expansion/SafetyLab.cs"
+    },
+    {
+      "name": "Impact Sound Limiter",
+      "category": "Safety",
+      "source": "Mods/Expansion/SafetyLab.cs"
+    },
+    {
+      "name": "Local Stress-Test Lab",
+      "category": "Safety",
+      "source": "Mods/Expansion/SafetyLab.cs"
+    },
+    {
+      "name": "Physics State Watchdog",
+      "category": "Safety",
+      "source": "Mods/Expansion/SafetyLab.cs"
+    },
+    {
+      "name": "Projectile Visual Limiter",
+      "category": "Safety",
+      "source": "Mods/Expansion/SafetyLab.cs"
+    },
+    {
+      "name": "Restore Last Stable Pose",
+      "category": "Safety",
+      "source": "Mods/Expansion/SafetyLab.cs"
+    },
+    {
+      "name": "Room Cleanup Audit",
+      "category": "Safety",
+      "source": "Mods/Expansion/SafetyLab.cs"
+    },
+    {
+      "name": "Spawn Safety Probe",
+      "category": "Safety",
+      "source": "Mods/Expansion/SafetyLab.cs"
+    },
+    {
+      "name": "Activity Object Budget",
+      "category": "Settings",
+      "source": "Mods/Expansion/Beta4Preferences.cs"
+    },
+    {
+      "name": "Builder Emission Interval",
+      "category": "Settings",
+      "source": "Mods/Expansion/Beta4Preferences.cs"
+    },
+    {
+      "name": "Diagnostic Refresh Rate",
+      "category": "Settings",
+      "source": "Mods/Expansion/Beta4Preferences.cs"
+    },
+    {
+      "name": "Experimental Room Guard",
+      "category": "Settings",
+      "source": "Mods/Expansion/ExperimentalRoomGuard.cs"
+    },
+    {
+      "name": "Gadget Default Power",
+      "category": "Settings",
+      "source": "Mods/Expansion/Beta4Preferences.cs"
+    },
+    {
+      "name": "Holdable Preview Spin",
+      "category": "Settings",
+      "source": "Mods/Expansion/Beta4Preferences.cs"
+    },
+    {
+      "name": "Local Stress Object Limit",
+      "category": "Settings",
+      "source": "Mods/Expansion/Beta4Preferences.cs"
+    },
+    {
+      "name": "Macro Camera Rate",
+      "category": "Settings",
+      "source": "Mods/Expansion/Beta4Preferences.cs"
+    },
+    {
+      "name": "Networked Holdables",
+      "category": "Settings",
+      "source": "Mods/Holdables/SharedHoldables.cs"
+    },
+    {
+      "name": "Player Study Sample Rate",
+      "category": "Settings",
+      "source": "Mods/Expansion/Beta4Preferences.cs"
+    },
+    {
+      "name": "Quick Wheel Slots",
+      "category": "Settings",
+      "source": "Mods/Expansion/Beta4Preferences.cs"
+    },
+    {
+      "name": "Sound Normalization Target",
+      "category": "Settings",
+      "source": "Mods/Expansion/Beta4Preferences.cs"
+    },
+    {
+      "name": "A-B Looping",
+      "category": "Soundboard",
+      "source": "Mods/Expansion/SoundWorkshop.cs"
+    },
+    {
+      "name": "Clip Trimming",
+      "category": "Soundboard",
+      "source": "Mods/Expansion/SoundWorkshop.cs"
+    },
+    {
+      "name": "Crossfade",
+      "category": "Soundboard",
+      "source": "Mods/Expansion/SoundWorkshop.cs"
+    },
+    {
+      "name": "Fade In Out",
+      "category": "Soundboard",
+      "source": "Mods/Expansion/SoundWorkshop.cs"
+    },
+    {
+      "name": "Loudness Normalization",
+      "category": "Soundboard",
+      "source": "Mods/Expansion/SoundWorkshop.cs"
+    },
+    {
+      "name": "Microphone Noise Gate",
+      "category": "Soundboard",
+      "source": "Mods/Expansion/SoundWorkshop.cs"
+    },
+    {
+      "name": "Per-Clip Gain",
+      "category": "Soundboard",
+      "source": "Mods/Expansion/SoundWorkshop.cs"
+    },
+    {
+      "name": "Playback Queue",
+      "category": "Soundboard",
+      "source": "Mods/Expansion/SoundWorkshop.cs"
+    },
+    {
+      "name": "Playlist Editor",
+      "category": "Soundboard",
+      "source": "Mods/Expansion/SoundWorkshop.cs"
+    },
+    {
+      "name": "Sound Favorites",
+      "category": "Soundboard",
+      "source": "Mods/Expansion/SoundWorkshop.cs"
+    },
+    {
+      "name": "Blaster Pattern Emitter",
+      "category": "Spammers",
+      "source": "Mods/Expansion/NativeSceneTools.cs"
+    },
+    {
+      "name": "Block Fountain",
+      "category": "Spammers",
+      "source": "Mods/Expansion/NativeSceneTools.cs"
+    },
+    {
+      "name": "Block Ring Brush",
+      "category": "Spammers",
+      "source": "Mods/Expansion/NativeSceneTools.cs"
+    },
+    {
+      "name": "Block Spiral Brush",
+      "category": "Spammers",
+      "source": "Mods/Expansion/NativeSceneTools.cs"
+    },
+    {
+      "name": "Block Trail",
+      "category": "Spammers",
+      "source": "Mods/Expansion/NativeSceneTools.cs"
+    },
+    {
+      "name": "Custom Projectile Formation Designer",
+      "category": "Spammers",
+      "source": "Mods/Expansion/NativeSceneTools.cs"
+    },
+    {
+      "name": "Impact Sound Sequencer",
+      "category": "Spammers",
+      "source": "Mods/Expansion/NativeSceneTools.cs"
+    },
+    {
+      "name": "SuperTag Item Emitter",
+      "category": "Spammers",
+      "source": "Mods/Expansion/NativeSceneTools.cs"
+    },
+    {
+      "name": "SuperTag Item Gun",
+      "category": "Spammers",
+      "source": "Mods/Expansion/NativeSceneTools.cs"
+    },
+    {
+      "name": "Water Splash Brush",
+      "category": "Spammers",
+      "source": "Mods/Expansion/NativeSceneTools.cs"
+    },
+    {
+      "name": "Asteroid Belt",
+      "category": "Visuals",
+      "source": "Mods/Expansion/ActivityButtons.cs"
+    },
+    {
+      "name": "Constellation Sky",
+      "category": "Visuals",
+      "source": "Mods/Expansion/ActivityButtons.cs"
+    },
+    {
+      "name": "Depth Slice Viewer",
+      "category": "Visuals",
+      "source": "Mods/Expansion/VisualStudio.cs"
+    },
+    {
+      "name": "Light Source Viewer",
+      "category": "Visuals",
+      "source": "Mods/Expansion/VisualStudio.cs"
+    },
+    {
+      "name": "Movement Heatmap",
+      "category": "Visuals",
+      "source": "Mods/Expansion/VisualStudio.cs"
+    },
+    {
+      "name": "Orbiting Moons",
+      "category": "Visuals",
+      "source": "Mods/Expansion/ActivityButtons.cs"
+    },
+    {
+      "name": "Parallax Tunnel",
+      "category": "Visuals",
+      "source": "Mods/Expansion/ActivityButtons.cs"
+    },
+    {
+      "name": "Photo Composition Grid",
+      "category": "Visuals",
+      "source": "Mods/Expansion/VisualStudio.cs"
+    },
+    {
+      "name": "Star Footprints",
+      "category": "Visuals",
+      "source": "Mods/Expansion/ActivityButtons.cs"
+    },
+    {
+      "name": "Surface Grid Overlay",
+      "category": "Visuals",
+      "source": "Mods/Expansion/VisualStudio.cs"
+    }
+  ]
+}

@@ -31,6 +31,7 @@ internal sealed class LocalOrbEffects : BetaFeature
     public static void DisableEyes() => Disable("Laser Eyes");
     protected override void Setup()
     {
+        SharedHoldables.EquipVisual(this, ExpansionPreferences.LeftHand ? 0 : 1, Mode, gameObject);
         for (int i = 0; i < 24; i++)
         {
             var obj = Shape("Local Orb", PrimitiveType.Sphere, Vector3.zero, Vector3.one * 0.07f, true, true);
@@ -69,4 +70,5 @@ internal sealed class LocalOrbEffects : BetaFeature
         available.Body.useGravity = Mode != "Laser Eyes"; available.Expires = Time.unscaledTime + 3f;
         return true;
     }
+    protected override void Cleanup() => SharedHoldables.RemoveOwner(this);
 }

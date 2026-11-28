@@ -41,6 +41,13 @@ public static class SoundManager
     private static int CacheGeneration;
     private static float NextMicRetry;
 
+    internal static AudioSource? PlaybackSource => Source;
+    internal static void Seek(float seconds)
+    {
+        if (Source == null || Source.clip == null || float.IsNaN(seconds) || float.IsInfinity(seconds)) return;
+        Source.time = Mathf.Clamp(seconds, 0f, Mathf.Max(0f, Source.clip.length - 0.01f));
+        if (MicRecorder != null && Source.isPlaying) { StopMic(); StartMic(Source.clip); }
+    }
     public static AudioClip? CurrentClip => Source != null ? Source.clip : null;
     public static bool IsPlaying => Source != null && Source.isPlaying;
     public static bool IsPaused => Paused;

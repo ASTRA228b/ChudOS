@@ -79,12 +79,12 @@ public sealed partial class Main
         PageObjects.Add(icon);
         return icon;
     }
-    private static void ControlButton(string label, float y, float z, float width, Action action)
+    private static void ControlButton(string label, float y, float z, float width, Action action, float height = 0.16f)
     {
-        GameObject button = MakeButton(label, y, z, width, 0.16f, track: PageObjects);
+        GameObject button = MakeButton(label, y, z, width, height, track: PageObjects);
         var trigger = button.GetComponent<MenuButtonCollider>();
         trigger.OnPress = action;
-        if (trigger.Label != null) SoundboardTextFit.Apply(trigger.Label, width - 0.08f, 0.12f);
+        if (trigger.Label != null) SoundboardTextFit.Apply(trigger.Label, width - 0.08f, height * 0.75f);
     }
     private static string SongTime(int total) => $"{total / 60:00}:{total % 60:00}";
     private static void SetSongText(TextMesh? label, string value)

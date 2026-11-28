@@ -130,17 +130,38 @@ public static class SafetyMods
     public static void AntiReportDisconnect() => SafetyRuntime.AntiReportDisconnect();
 
     [MenuEnable("Anti Report Disconnect")]
-    public static void EnableAntiReportDisconnect() => SafetyRuntime.ResetAntiReport();
+    public static void EnableAntiReportDisconnect()
+    {
+        ButtonManager.SetEnabled("Custom Anti-Report", false);
+        SafetyRuntime.ResetAntiReport();
+    }
 
     [MenuDisable("Anti Report Disconnect")]
     public static void DisableAntiReportDisconnect() => SafetyRuntime.ResetAntiReport();
+
+    [MenuButton("Custom Anti-Report", ButtonType.Toggle, Category = "Safety", Order = 33, runOption = RunOption.Update, Description = "Experimental response to hands near your report buttons; not confirmation of a report")]
+    public static void CustomAntiReport() => SafetyRuntime.CustomAntiReport();
+    [MenuEnable("Custom Anti-Report")]
+    public static void StartCustomAntiReport()
+    {
+        ButtonManager.SetEnabled("Anti Report Disconnect", false);
+        SafetyRuntime.ResetAntiReport();
+    }
+    [MenuDisable("Custom Anti-Report")]
+    public static void StopCustomAntiReport() => SafetyRuntime.ResetAntiReport();
+
+    [MenuButton("Anti-Report Method", ButtonType.Option, Category = "Settings", Order = 33, Options = new[] { "Alert", "Disconnect", "Teleport Back" }, Description = "Teleport Back returns to your last position away from report buttons without leaving the room")]
+    public static void AntiReportMethod() => SafetyRuntime.SetAntiReportMethod(ButtonManager.GetButton("Anti-Report Method")!.OptionIndex);
+
+    [MenuButton("Tag Method", ButtonType.Option, Category = "Settings", Order = 34, Options = new[] { "Normal Reach", "Extended Reach" }, Description = "Normal Reach uses tracked hands; Extended Reach temporarily moves the network rig to the selected target")]
+    public static void TagMethod() => NetworkSafety.SetTagMethod(ButtonManager.GetButton("Tag Method")!.OptionIndex);
 
     [MenuButton("RPC Protection", ButtonType.Toggle, Category = "Safety", Order = 24, DefaultEnabled = true, runOption = RunOption.Once, Description = "Limit ChudOS tag requests and buffered RPC cleanup; does not suppress server checks")]
     public static void RPCProtection() { NetworkSafety.RPCProtection = true; NetworkSafety.Reset(); }
     [MenuDisable("RPC Protection")]
     public static void DisableRPCProtection() => NetworkSafety.RPCProtection = false;
 
-    [MenuButton("Modded Tag Guard", ButtonType.Toggle, Category = "Settings", Order = 32, DefaultEnabled = true, runOption = RunOption.Once, Notify = false, Description = "ON: private MODDED rooms only. OFF: allow tag tools in other rooms and show a warning")]
+    [MenuButton("Modded Tag Guard", ButtonType.Toggle, Category = "Settings", Order = 32, DefaultEnabled = false, runOption = RunOption.Once, Notify = false, Description = "ON: private MODDED rooms only. OFF: allow tag tools in other rooms and show a warning")]
     public static void ModdedTagGuard() => NetworkSafety.ModdedRoomGuard = true;
     [MenuDisable("Modded Tag Guard")]
     public static void DisableModdedTagGuard()

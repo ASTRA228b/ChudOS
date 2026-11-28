@@ -16,6 +16,8 @@
 
 using UnityEngine;
 using ChudOS.Core.Managers;
+using ChudOS.Mods.Settings;
+using Unity.Profiling;
 
 namespace ChudOS.Core.AGUI;
 
@@ -24,12 +26,13 @@ public static class ArrayListGUI
     private static GUIStyle? Something;
     private static string[] Names = Array.Empty<string>();
     private static readonly GUIContent Header = new();
-    public static bool HasEntries => GUIManager.ArrayListEnabled && Names.Length > 0;
+    private static readonly ProfilerMarker DrawMarker = new("ChudOS.ArrayList.Draw");
+    public static bool HasEntries => GUIManager.ArrayListEnabled && !PerformanceSettings.Enabled && Names.Length > 0;
 
     public static void Initialize()
     {
-        ButtonManager.OnButtonsChanged -= Refresh;
-        ButtonManager.OnButtonsChanged += Refresh;
+        ButtonManager.OnEnabledModsChanged -= Refresh;
+        ButtonManager.OnEnabledModsChanged += Refresh;
         Refresh();
     }
     private static void Refresh()
@@ -39,16 +42,29 @@ public static class ArrayListGUI
     }
     public static void Shutdown()
     {
-        ButtonManager.OnButtonsChanged -= Refresh;
+        ButtonManager.OnEnabledModsChanged -= Refresh;
         Names = Array.Empty<string>();
         Something = null;
     }
     public static void CreateArray()
     {
         if (!HasEntries || Event.current.type != EventType.Repaint) return;
+        using var sample = DrawMarker.Auto();
         Something ??= new GUIStyle(GUI.skin.label) { fontSize = 15, fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleRight };
+        const int firstRowY = 41;
+        const int rowStep = 21;
+        const int rowHeight = 22;
+        const int labelWidth = 280;
+        int x = Screen.width - 300;
+        int screenHeight = Screen.height;
+
         Something.normal.textColor = ChudOS.Core.Main.PrimaryColorValue;
-        GUI.Label(new Rect(Screen.width - 300, 12, 280, 25), Header, Something);
-        for (int i = 0; i < Names.Length; i++) GUI.Label(new Rect(Screen.width - 300, 41 + i * 21, 280, 22), Names[i], Something);
+        GUI.Label(new Rect(x, 12, labelWidth, 25), Header, Something);
+        for (int i = 0; i < Names.Length; i++)
+        {
+            int y = firstRowY + i * rowStep;
+            if (y + rowHeight > screenHeight) break;
+            GUI.Label(new Rect(x, y, labelWidth, rowHeight), Names[i], Something);
+        }
     }
 }

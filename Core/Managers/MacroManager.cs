@@ -38,6 +38,7 @@ public static partial class MacroManager
     public static RecordingData? Selected => Recordings.Count == 0 ? null : Recordings[Mathf.Clamp(selected, 0, Recordings.Count - 1)];
     public static bool Recording { get; private set; }
     public static bool IsPlaying => playing != null;
+    internal static float PlaybackTime => playing == null ? 0f : Mathf.Max(0f, (Time.unscaledTime - started) * MacroSettings.Speed - leadIn);
     public static bool HasDraft => draft != null;
     public static bool ControlsEnabled { get; private set; }
 

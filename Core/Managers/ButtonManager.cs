@@ -57,6 +57,10 @@ public static class ButtonManager
     public static bool Initialized { get; private set; }
     public static event Action<string>? OnNotification;
     public static event Action? OnButtonsChanged;
+    internal static event Action? OnEnabledModsChanged;
+    private static readonly Unity.Profiling.ProfilerMarker UpdateMarker = new("ChudOS.Mods.Update");
+    private static readonly Unity.Profiling.ProfilerMarker FixedMarker = new("ChudOS.Mods.FixedUpdate");
+    private static readonly Unity.Profiling.ProfilerMarker LateMarker = new("ChudOS.Mods.LateUpdate");
 
     public static void Initialize()
     {
@@ -133,6 +137,7 @@ public static class ButtonManager
     public static void SetEnabled(ButtonData button, bool state)
     {
         if (!All.Contains(button) || button.Type != ButtonType.Toggle || button.Enabled == state) return;
+        bool wasEnabled = button.Enabled;
         button.Enabled = state;
         if (state)
         {
@@ -147,6 +152,7 @@ public static class ButtonManager
             Notify(button, button.Attribute.messageDisable, $"{button.Name} disabled");
         }
         RebuildSchedules();
+        if (button.Category != "Settings" && button.Enabled != wasEnabled) OnEnabledModsChanged?.Invoke();
         OnButtonsChanged?.Invoke();
     }
     public static void ChangeOption(ButtonData button, int direction)
@@ -175,6 +181,9 @@ public static class ButtonManager
     {
         if (!Initialized) return;
         ButtonData[] scheduled = phase == RunOption.Update ? UpdateRuns : phase == RunOption.FixedUpdate ? FixedRuns : LateRuns;
+        if (scheduled.Length == 0) return;
+        var marker = phase == RunOption.Update ? UpdateMarker : phase == RunOption.FixedUpdate ? FixedMarker : LateMarker;
+        using var sample = marker.Auto();
         foreach (ButtonData button in scheduled)
             if (button.Enabled && !Execute(button.Run, button.Name)) SetEnabled(button, false);
     }

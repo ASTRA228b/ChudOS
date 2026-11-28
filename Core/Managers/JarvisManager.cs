@@ -115,7 +115,11 @@ internal sealed class JarvisManager : MonoBehaviour
     {
         while (events.TryDequeue(out var item))
         {
-            if (item.Kind == 3) { if (!Busy) Listen(); }
+            if (item.Kind != 3 || Busy) continue;
+            string wakeWord = JarvisSettings.WakeWords[JarvisSettings.WakeWord];
+            if (item.Text.Equals(wakeWord, StringComparison.OrdinalIgnoreCase)) Listen();
+            else if (item.Text.StartsWith(wakeWord + " ", StringComparison.OrdinalIgnoreCase))
+                Submit(item.Text.Substring(wakeWord.Length + 1));
         }
         PollRecognition();
         if (!Busy && Time.unscaledTime >= nextWakeCheck)
@@ -169,9 +173,9 @@ internal sealed class JarvisManager : MonoBehaviour
             if (job != null && active) yield return Say(problem);
             yield break;
         }
-        if (JarvisSettings.Provider == 0) { ReplySource = "Local assistant"; yield return Say("Try enable platforms, open movement, or set menu theme to OG Blue. Choose GPT Jarvis or ChudGPT Jarvis for conversation."); yield break; }
+        if (JarvisSettings.Provider == 0) { ReplySource = "Local assistant"; yield return Say("Try enable platforms, open movement, or set menu theme to OG Blue. Choose ChudGPT Jarvis for conversation."); yield break; }
         State = "Thinking";
-        ReplySource = JarvisSettings.Provider == 1 ? "GPT service" : "ChudGPT";
+        ReplySource = "ChudGPT";
         string reply = "";
         yield return ai.Ask(cleaned, value => reply = value);
         if (active && job != null) yield return Say(reply);
@@ -197,7 +201,7 @@ internal sealed class JarvisManager : MonoBehaviour
         StopDictation();
         ReplySource = "Speech recognition";
         LastHeard = "";
-        bool local = JarvisSettings.SpeechInput == 1 || JarvisSettings.SpeechInput == 0 && JarvisSettings.Provider == 0;
+        bool local = UsesLocalCommands || JarvisSettings.Confidence == 3;
         SpeechDiagnostic = local ? "Preparing local command recognition." : "Switching from wake word to dictation.";
         State = "Preparing microphone";
         if (Application.platform != RuntimePlatform.WindowsPlayer) { yield return Say("Voice recognition needs Windows. Use the Jarvis text window instead."); yield break; }
@@ -209,8 +213,6 @@ internal sealed class JarvisManager : MonoBehaviour
             while (PhraseRecognitionSystem.Status != SpeechSystemStatus.Stopped && Time.realtimeSinceStartup < deadline) yield return null;
             if (PhraseRecognitionSystem.Status != SpeechSystemStatus.Stopped) { yield return Say("Speech recognition is busy. Use the Jarvis text window."); yield break; }
         }
-        yield return Say("Yes? Wait for the tone.");
-        yield return new WaitForSecondsRealtime(0.15f);
         State = "Starting microphone";
         IJarvisCapture? capture = null;
         string startError = "";
@@ -268,7 +270,7 @@ internal sealed class JarvisManager : MonoBehaviour
             PollRecognition();
             silentTimeout = capture.SilenceTimeout || windowExpired && capture.FinalText.Length == 0 && capture.PartialText.Length == 0 && capture.Error.Length == 0 && capture.Completion is null or DictationCompletionCause.Canceled;
             if (capture.FinalText.Length > 1000) failure = "That request was too long. Please keep it short.";
-            else if (capture.Accepts(JarvisSettings.Confidence)) text = capture.FinalText;
+            else if (capture.Accepts(JarvisSettings.Confidence == 3 ? 2 : JarvisSettings.Confidence)) text = capture.FinalText;
             else if (capture.FinalText.Length > 0)
             {
                 failure = "Windows transcribed your words with " + capture.Confidence + " confidence. Check Heard in the Jarvis window. Repeat more clearly or change Jarvis Recognition in Settings.";
@@ -290,12 +292,35 @@ internal sealed class JarvisManager : MonoBehaviour
         else if (silentTimeout) Display("No command heard. Say " + JarvisSettings.WakeWords[JarvisSettings.WakeWord] + ", wait for the tone, then speak.");
         else yield return Say(failure);
     }
+    private static bool UsesLocalCommands => JarvisSettings.Confidence == 3 || JarvisSettings.SpeechInput == 1 ||
+        JarvisSettings.SpeechInput == 0 && JarvisSettings.Provider == 0;
+
     private void StartWake()
     {
         if (!active || job != null || Time.unscaledTime < nextWakeRetry || Application.platform != RuntimePlatform.WindowsPlayer) return;
         try
         {
-            if (wake == null) { wake = new KeywordRecognizer(new[] { JarvisSettings.WakeWords[JarvisSettings.WakeWord] }); wake.OnPhraseRecognized += OnWake; }
+            if (wake == null)
+            {
+                string word = JarvisSettings.WakeWords[JarvisSettings.WakeWord];
+                if (UsesLocalCommands)
+                {
+                    try
+                    {
+                        var phrases = JarvisLocalRecognition.GetVocabulary().Select(command => word + " " + command).Prepend(word).ToArray();
+                        wake = new KeywordRecognizer(phrases, JarvisSettings.Confidence == 3 ? ConfidenceLevel.Low : ConfidenceLevel.Medium);
+                        wake.Start();
+                        if (!wake.IsRunning) { wake.Dispose(); wake = null; }
+                    }
+                    catch (Exception)
+                    {
+                        wake?.Dispose();
+                        wake = null;
+                    }
+                }
+                wake ??= new KeywordRecognizer(new[] { word });
+                wake.OnPhraseRecognized += OnWake;
+            }
             if (!wake.IsRunning) wake.Start();
             wakeErrorShown = false;
         }

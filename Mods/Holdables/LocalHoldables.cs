@@ -55,6 +55,7 @@ internal sealed class LocalHoldables : ExpansionWindowFeature
 
     protected override void Setup()
     {
+        SharedHoldables.EquipVisual(this, ExpansionPreferences.LeftHand ? 0 : 1, Mode, gameObject);
         item = Shape(Mode, Mode == "Squeeze Toy" ? PrimitiveType.Sphere : PrimitiveType.Cube, Hand.position, Vector3.one * 0.12f);
         renderer = item.GetComponent<Renderer>();
         if (Mode == "Custom Flashlight") { light = item.AddComponent<Light>(); light.type = LightType.Spot; light.spotAngle = 55f; light.shadows = LightShadows.None; }
@@ -136,6 +137,7 @@ internal sealed class LocalHoldables : ExpansionWindowFeature
     }
     protected override void Cleanup()
     {
+        SharedHoldables.RemoveOwner(this);
         if (camera != null) { camera.enabled = false; camera.targetTexture = null; }
         if (preview != null) { preview.Release(); Object.Destroy(preview); }
         base.Cleanup();

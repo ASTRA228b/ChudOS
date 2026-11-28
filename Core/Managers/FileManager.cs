@@ -184,11 +184,15 @@ public static class FileManager
 
                 var button = ButtonManager.GetButton(saved.Name);
                 if (button == null || button.Type != ButtonType.Option) continue;
+                // This beta starts in palm alignment even when an older preference was saved.
+                if (button.Name == "Menu Alignment") continue;
 
                 int count = button.Attribute.Options.Length;
                 if (count == 0) continue;
 
                 int index = Mathf.Clamp(saved.OptionIndex, 0, count - 1);
+                // Retired GPT selections return to local commands; ChudGPT restores by name.
+                if (button.Name == "Jarvis Provider" && (saved.Option == "GPT Jarvis" || string.IsNullOrEmpty(saved.Option) && saved.OptionIndex == 1)) index = 0;
                 if (!string.IsNullOrEmpty(saved.Option))
                 {
                     int matched = Array.IndexOf(button.Attribute.Options, saved.Option);

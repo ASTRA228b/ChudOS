@@ -26,11 +26,12 @@ internal sealed class JarvisLocalRecognition : IJarvisCapture
 
     internal JarvisLocalRecognition()
     {
-        vocabulary ??= BuildVocabulary();
-        recognizer = new KeywordRecognizer(vocabulary, ConfidenceLevel.Low);
+        string[] commands = GetVocabulary();
+        recognizer = new KeywordRecognizer(commands, ConfidenceLevel.Low);
         recognizer.OnPhraseRecognized += Recognized;
-        Backend = "Local commands (" + vocabulary.Length + " phrases)";
+        Backend = "Local commands (" + commands.Length + " phrases)";
     }
+    internal static string[] GetVocabulary() => vocabulary ??= BuildVocabulary();
     internal static string[] BuildVocabulary()
     {
         var phrases = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "cancel", "never mind" };

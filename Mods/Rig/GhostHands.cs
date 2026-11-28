@@ -15,6 +15,14 @@ internal static class GhostHands
     private static Material? material;
     private static bool enabled = true;
     private static Color color;
+    internal static bool TryGetPositions(out Vector3 left, out Vector3 right)
+    {
+        left = right = default;
+        if (Hands[0] == null || Hands[1] == null || !Hands[0]!.activeSelf || !Hands[1]!.activeSelf) return false;
+        left = Hands[0]!.transform.position;
+        right = Hands[1]!.transform.position;
+        return true;
+    }
     [MenuButton("Ghost Hand Guides", ButtonType.Toggle, Category = "Settings", Order = 263, DefaultEnabled = true, runOption = RunOption.Once, Notify = false)]
     public static void Enable() => enabled = true;
     [MenuDisable("Ghost Hand Guides")]

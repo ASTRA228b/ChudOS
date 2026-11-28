@@ -3,12 +3,10 @@
 
 using System.Collections;
 using System.Text;
-using System.Text.RegularExpressions;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using UnityEngine.Networking;
 using ChudOS.Mods.Settings;
-using ChudOS.Stuff;
 
 namespace ChudOS.Core.Managers;
 
@@ -18,7 +16,6 @@ internal sealed class JarvisAI : IDisposable
     private readonly Dictionary<string, string> sessions = new();
     private readonly Dictionary<string, List<JObject>> histories = new();
     private UnityWebRequest? request;
-    private static readonly Regex CommandPattern = new(@"^\s*<\s*\[\s*(toggle|enable|disable|increment|decrement|press)\s*\]\s*([a-z0-9]+)\s*>\s*", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
     internal static string Endpoint(int model)
     {
@@ -36,7 +33,7 @@ internal sealed class JarvisAI : IDisposable
 
     internal IEnumerator Clear(Action<string> done)
     {
-        if (JarvisSettings.Provider != 2) { done("GPT compatibility requests are stateless. Local conversation cleared."); yield break; }
+        if (JarvisSettings.Provider != 1) { done("Local conversation cleared."); yield break; }
         int model = JarvisSettings.Model;
         string id = ModelIds[model];
         histories.Remove(id);
@@ -49,77 +46,38 @@ internal sealed class JarvisAI : IDisposable
     }
     internal IEnumerator Ask(string input, Action<string> done)
     {
-        int provider = JarvisSettings.Provider, model = JarvisSettings.Model;
-        var candidates = provider == 1 ? Candidates(input) : Enumerable.Empty<ButtonManager.ButtonData>();
-        var byId = new Dictionary<string, ButtonManager.ButtonData>(StringComparer.OrdinalIgnoreCase);
-        JArray menu = new();
-        int index = 0;
-        foreach (var b in candidates)
-        {
-            string id = "b" + index++;
-            byId[id] = b;
-            menu.Add(new JObject { ["id"] = id, ["name"] = b.Name, ["category"] = b.Category, ["description"] = b.Attribute.Description.Length > 100 ? b.Attribute.Description.Substring(0, 100) : b.Attribute.Description,
-                ["type"] = b.Type == ButtonType.Toggle ? "toggleable" : b.Type == ButtonType.Option ? "incremental" : "fixed", ["state"] = b.Type == ButtonType.Toggle ? b.Enabled ? "enabled" : "disabled" : b.Type == ButtonType.Option ? b.Option : "" });
-        }
+        if (JarvisSettings.Provider != 1) { done("Choose ChudGPT Jarvis for conversation."); yield break; }
+        int model = JarvisSettings.Model;
         JObject body;
         string endpoint;
         string idModel = ModelIds[model];
         List<JObject>? history = null;
-        if (provider == 1)
-        {
-            endpoint = "https://chat.hamburbur.org/api/chat";
-            body = new JObject { ["message"] = input, ["menu"] = menu };
-        }
+        endpoint = Endpoint(model);
+        if (model < 12) body = new JObject { ["message"] = input, ["session_id"] = Session(idModel) };
         else
         {
-            endpoint = Endpoint(model);
-            if (model < 12) body = new JObject { ["message"] = input, ["session_id"] = Session(idModel) };
-            else
+            if (!histories.TryGetValue(idModel, out history)) histories[idModel] = history = new();
+            while (history.Count > 10 || history.Sum(m => ((string?)m["content"] ?? "").Length) + input.Length > 4000)
             {
-                if (!histories.TryGetValue(idModel, out history)) histories[idModel] = history = new();
-                while (history.Count > 10 || history.Sum(m => ((string?)m["content"] ?? "").Length) + input.Length > 4000)
-                {
-                    if (history.Count == 0) break;
-                    history.RemoveRange(0, Math.Min(2, history.Count));
-                }
-                JArray messages = new(history.Select(m => m.DeepClone()));
-                messages.Add(new JObject { ["role"] = "user", ["content"] = input });
-                body = new JObject { ["messages"] = messages, ["max_new_tokens"] = 128 };
+                if (history.Count == 0) break;
+                history.RemoveRange(0, Math.Min(2, history.Count));
             }
+            JArray messages = new(history.Select(m => m.DeepClone()));
+            messages.Add(new JObject { ["role"] = "user", ["content"] = input });
+            body = new JObject { ["messages"] = messages, ["max_new_tokens"] = 128 };
         }
         JObject? response = null; string? error = null;
         yield return Post(endpoint, body, (data, e) => { response = data; error = e; });
-        if (error != null) { done(provider == 2 ? "ChudGPT couldn't answer. " + error + " Switch Jarvis Provider to GPT Jarvis to try that service instead." : error); yield break; }
-        string? reply = (string?)response?[provider == 1 ? "response" : "reply"];
-        if (string.IsNullOrWhiteSpace(reply) || reply.Length > 16000) { done("The service returned an empty or oversized reply." + (provider == 2 ? " Try switching to GPT Jarvis." : "")); yield break; }
-        if (provider == 2 && model >= 12 && ((string?)response?["model"] != idModel || (string?)response?["source"] != "neural")) { done("The service returned a different model or an invalid Plato response."); yield break; }
+        if (error != null) { done("ChudGPT couldn't answer. " + error + " Try another ChudGPT model or use Voice Assistant for local commands."); yield break; }
+        string? reply = (string?)response?["reply"];
+        if (string.IsNullOrWhiteSpace(reply) || reply.Length > 16000) { done("The service returned an empty or oversized reply. Try another ChudGPT model."); yield break; }
+        if (model >= 12 && ((string?)response?["model"] != idModel || (string?)response?["source"] != "neural")) { done("The service returned a different model or an invalid Plato response."); yield break; }
         if (history != null)
         {
             history.Add(new JObject { ["role"] = "user", ["content"] = input });
             history.Add(new JObject { ["role"] = "assistant", ["content"] = reply.Length > 1000 ? reply.Substring(0, 1000) : reply });
         }
-        if (provider == 2) { done(reply.Trim()); yield break; }
-        Match command = CommandPattern.Match(reply);
-        if (command.Success)
-        {
-            if (reply.Substring(command.Length).Contains("<[")) { done("The AI returned multiple commands. Nothing changed. Ask for one action at a time."); yield break; }
-            if (!byId.TryGetValue(command.Groups[2].Value, out var target)) { done("The AI selected an unknown menu button. Nothing changed."); yield break; }
-            string action = command.Groups[1].Value.ToLowerInvariant();
-            bool valid = action is "enable" or "disable" or "toggle" ? target.Type == ButtonType.Toggle : action is "increment" or "decrement" ? target.Type == ButtonType.Option : target.Type == ButtonType.Press;
-            if (!valid) { done("The AI selected an invalid action for that button. Nothing changed."); yield break; }
-            JarvisCommands.Execute(new(action, target.Name), out string outcome);
-            // Speak the actual local result, not an unverified AI claim that an action succeeded.
-            done(outcome);
-            yield break;
-        }
-        if (reply.Contains("<[") || Regex.IsMatch(reply, @"<\s*(enable|disable|toggle|press)\s*>", RegexOptions.IgnoreCase)) { done("The AI returned an unrecognized command. Nothing changed."); yield break; }
         done(reply.Trim());
-    }
-    private static IEnumerable<ButtonManager.ButtonData> Candidates(string input)
-    {
-        string[] words = Regex.Split(input.ToLowerInvariant(), @"\W+").Where(w => w.Length > 2 && w is not "the" and not "please" and not "jarvis").ToArray();
-        return ButtonManager.Buttons.Select(b => (Button: b, Score: words.Count(w => (b.Name + " " + b.Category).IndexOf(w, StringComparison.OrdinalIgnoreCase) >= 0)))
-            .Where(x => x.Score > 0).OrderByDescending(x => x.Score).ThenBy(x => x.Button.Name, StringComparer.OrdinalIgnoreCase).Take(6).Select(x => x.Button);
     }
     private IEnumerator Post(string url, JObject body, Action<JObject?, string?> done)
     {

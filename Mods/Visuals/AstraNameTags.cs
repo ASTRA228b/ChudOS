@@ -232,18 +232,19 @@ internal sealed class AstraNameTagRuntime : MonoBehaviour
         string name = rig.playerText1 != null ? rig.playerText1.text : "";
         if (string.IsNullOrWhiteSpace(name)) name = rig.Creator?.NickName ?? "PLAYER";
         name = name.Replace("<", "＜").Replace(">", "＞");
-        int fps = -1;
-        if (FpsField != null)
-        {
-            try { object? raw = FpsField.GetValue(rig); if (raw != null) fps = Convert.ToInt32(raw); }
-            catch (Exception) { fps = -1; }
-        }
+        int fps = ReadFps(rig);
         string fpsColor = fps >= 72 ? "55FF55" : fps >= 55 ? "FFD84A" : fps >= 0 ? "FF5555" : "BFBFBF";
         string content = $"<color=#{ColorUtility.ToHtmlStringRGB(rig.playerColor)}>{name}</color>\n" +
             $"<color=#FFFFFF>FPS: </color><color=#{fpsColor}>{(fps >= 0 ? fps.ToString() : "N/A")}</color>";
         if (content == tag.LastText) return;
         tag.LastText = content;
         tag.Text.text = content;
+    }
+
+    internal static int ReadFps(VRRig rig)
+    {
+        try { return FpsField?.GetValue(rig) is { } value ? Convert.ToInt32(value) : -1; }
+        catch (Exception) { return -1; }
     }
 
     private void Remove(VRRig rig)

@@ -19,6 +19,7 @@ internal sealed class DiscordPresence : MonoBehaviour
     internal const string ApplicationId = "1564819192656437389";
     internal const string LogoUrl = "https://chudgpt-landing.vercel.app/chudgpt-logo.png";
     private static readonly string[] DiscordProcesses = { "Discord", "DiscordPTB", "DiscordCanary", "DiscordDevelopment" };
+    private static readonly Unity.Profiling.ProfilerMarker ProcessCheckMarker = new("ChudOS.Discord.ProcessCheck");
     private static DiscordPresence? instance;
     private DiscordRpcClient? client;
     private Harmony? artworkGuard;
@@ -101,6 +102,7 @@ internal sealed class DiscordPresence : MonoBehaviour
     };
     private static bool DiscordRunning()
     {
+        using var sample = ProcessCheckMarker.Auto();
         foreach (string name in DiscordProcesses)
         {
             Process[] processes;

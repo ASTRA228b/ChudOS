@@ -97,6 +97,13 @@ public sealed class MenuButtonCollider : MonoBehaviour
         MenuFeedback.Play(rightHand);
         if (OnPress != null) { OnPress(); return; }
         if (Disconnect) { ScheduleAction(() => { if (PhotonNetwork.IsConnected) PhotonNetwork.Disconnect(); }); return; }
+        if (Main.LeaderboardOpen)
+        {
+            if (Home) Main.CloseLeaderboard();
+            else if (NextPage) Main.PageLeaderboard(1);
+            else if (PreviousPage) Main.PageLeaderboard(-1);
+            return;
+        }
         if (SearchToggle) { SearchManager.Toggle(); RequestRefresh(); return; }
         if (KeyboardKey.Length > 0) { SearchManager.Key(KeyboardKey); RequestRefresh(); return; }
         if (SearchManager.KeyboardVisible) SearchManager.Blur();

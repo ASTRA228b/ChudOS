@@ -28,7 +28,7 @@ internal static class JarvisGUI
         MenuHelper.Label("Wake-word choices: Jarvis, Assistant, Friday, System (Settings > Jarvis Wake Word).");
         if (MenuHelper.Button(JarvisManager.Active ? "Disable Jarvis" : "Enable Jarvis")) ButtonManager.SetEnabled("Jarvis", !JarvisManager.Active);
         Option("Jarvis Provider");
-        if (JarvisSettings.Provider == 2) Option("ChudGPT Model");
+        if (JarvisSettings.Provider == 1) Option("ChudGPT Model");
         Option("Jarvis Speech Input");
         MenuHelper.Label("Automatic: local commands for Voice Assistant; Windows dictation for AI conversation. Local Commands also works with AI providers; type free-form questions.");
         Option("Jarvis Recognition");
@@ -38,7 +38,7 @@ internal static class JarvisGUI
         if (MenuHelper.Button("Microphone Settings")) JarvisSettings.OpenMicrophone();
         if (MenuHelper.Button("Speech Settings")) JarvisSettings.OpenSpeech();
         GUILayout.EndHorizontal();
-        if (JarvisSettings.Provider == 2) MenuHelper.Label("Experimental models. If unavailable, switch the provider to GPT Jarvis.");
+        if (JarvisSettings.Provider == 1) MenuHelper.Label("Experimental models. If unavailable, try another ChudGPT model or use Voice Assistant for local commands.");
         GUILayout.BeginHorizontal();
         if (MenuHelper.Button("Listen (F8)")) JarvisManager.Listen();
         if (MenuHelper.Button("Stop")) JarvisManager.Cancel();

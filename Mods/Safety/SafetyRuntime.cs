@@ -37,7 +37,12 @@ internal static class SafetyRuntime
     private static float NextAlertScan;
     private static float LastReportNotify;
     private static float NextZoneScan;
-    private static GameObject? ReportZone;
+    private static readonly Dictionary<Transform, GameObject> ReportZones = new();
+    private static readonly List<GorillaPlayerScoreboardLine> ReportLines = new();
+    private static readonly HashSet<Transform> VisibleReportButtons = new();
+    private static readonly List<Transform> StaleReportButtons = new();
+    private static float NextReportLookup;
+    private static object? ReportRoom;
     private static float ReportDistance = 0.35f;
     private static float NextRPCFlush;
     private static float NextLurkerScan;
@@ -210,19 +215,35 @@ internal static class SafetyRuntime
     {
         float[] distances = { 0.35f, 0.7f, 1.5f };
         ReportDistance = distances[Mathf.Clamp(index, 0, distances.Length - 1)];
-        if (ReportZone != null) ReportZone.transform.localScale = Vector3.one * (ReportDistance * 2f);
+        foreach (GameObject zone in ReportZones.Values)
+            if (zone != null) zone.transform.localScale = Vector3.one * (ReportDistance * 2f);
     }
 
-    private static Transform? MyReportButton()
+    private static void RefreshReportLines()
     {
-        if (NetworkSystem.Instance == null || !NetworkSystem.Instance.InRoom) return null;
-        if (GorillaScoreboardTotalUpdater.allScoreboardLines == null) return null;
-        foreach (GorillaPlayerScoreboardLine line in GorillaScoreboardTotalUpdater.allScoreboardLines)
+        object? room = PhotonNetwork.CurrentRoom;
+        if (!ReferenceEquals(ReportRoom, room))
         {
-            if (line == null || line.linePlayer != NetworkSystem.Instance.LocalPlayer || line.reportButton == null) continue;
-            return line.reportButton.transform;
+            ReportRoom = room;
+            NextReportLookup = 0f;
+            ReportLines.Clear();
+            ClearReportZone();
+            AntiReportContact = false;
+            HasSafeReportPosition = false;
         }
-        return null;
+        if (Time.unscaledTime < NextReportLookup) return;
+        NextReportLookup = Time.unscaledTime + 1f;
+        ReportLines.Clear();
+        if (NetworkSystem.Instance == null || !NetworkSystem.Instance.InRoom) return;
+        // Runtime scoreboard components cover additive maps without fixed scene paths.
+        foreach (var line in UnityEngine.Object.FindObjectsByType<GorillaPlayerScoreboardLine>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            if (line != null && line.reportButton != null) ReportLines.Add(line);
+    }
+
+    private static bool IsMyReportLine(GorillaPlayerScoreboardLine line)
+    {
+        var player = NetworkSystem.Instance?.LocalPlayer;
+        return player != null && line != null && line.linePlayer != null && line.linePlayer.UserId == player.UserId && line.reportButton != null && line.gameObject.activeInHierarchy;
     }
 
     public static void ReportAlert()
@@ -230,145 +251,150 @@ internal static class SafetyRuntime
         if (Time.unscaledTime < NextAlertScan) return;
         NextAlertScan = Time.unscaledTime + 0.25f;
         if (Time.unscaledTime - LastReportNotify < 4f) return;
-        Transform? report = MyReportButton();
-        if (report == null) return;
-        Vector3 point = report.position;
-        foreach (VRRig rig in UnityEngine.Object.FindObjectsByType<VRRig>(FindObjectsSortMode.None))
-        {
-            if (rig == null || rig == VRRig.LocalRig || rig.isOfflineVRRig || rig.leftHandTransform == null || rig.rightHandTransform == null) continue;
-            if (Vector3.Distance(rig.leftHandTransform.position, point) > ReportDistance && Vector3.Distance(rig.rightHandTransform.position, point) > ReportDistance) continue;
-            LastReportNotify = Time.unscaledTime;
-            SafetyMods.Toast("A hand is near your report button (proximity only; not a confirmed report).");
-            break;
-        }
+        VRRig? rig = FindNearbyReportRig();
+        if (rig == null) return;
+        LastReportNotify = Time.unscaledTime;
+        SafetyMods.Toast(GetReportPlayerName(rig) + " is near your report button (proximity only; not a confirmed report).");
     }
 
-    public static void DrawReportZone() // Draw cuz why not
+    public static void DrawReportZone()
     {
         if (Time.unscaledTime < NextZoneScan) return;
         NextZoneScan = Time.unscaledTime + 0.25f;
-        Transform? target = MyReportButton();
-        if (target == null) { ClearReportZone(); return; }
-        if (ReportZone == null)
+        RefreshReportLines();
+        VisibleReportButtons.Clear();
+        foreach (var line in ReportLines)
         {
-            ReportZone = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-            ReportZone.name = "ChudOS.LocalReportZone";
-            ReportZone.layer = 2;
-            Collider collider = ReportZone.GetComponent<Collider>();
-            if (collider != null) { collider.enabled = false; UnityEngine.Object.Destroy(collider); }
-            Renderer render = ReportZone.GetComponent<Renderer>();
-            Shader shader = Shader.Find("Sprites/Default") ?? Shader.Find("Unlit/Color");
-            if (shader != null)
+            if (!IsMyReportLine(line)) continue;
+            Transform target = line.reportButton.transform;
+            VisibleReportButtons.Add(target);
+            if (!ReportZones.TryGetValue(target, out GameObject zone) || zone == null)
             {
-                Material material = new(shader) { color = new Color(1f, 0.15f, 0.25f, 0.16f) };
-                render.material = material;
+                zone = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                zone.name = "ChudOS.LocalReportZone";
+                zone.layer = 2;
+                Collider collider = zone.GetComponent<Collider>();
+                collider.enabled = false;
+                UnityEngine.Object.Destroy(collider);
+                Shader shader = Shader.Find("Sprites/Default") ?? Shader.Find("Unlit/Color");
+                if (shader == null) { UnityEngine.Object.Destroy(zone); continue; }
+                zone.GetComponent<Renderer>().material = new Material(shader) { color = new Color(1f, 0.15f, 0.25f, 0.16f) };
+                ReportZones[target] = zone;
             }
+            zone.transform.position = target.position;
+            zone.transform.localScale = Vector3.one * (ReportDistance * 2f);
         }
-        ReportZone.transform.position = target.position;
-        ReportZone.transform.localScale = Vector3.one * (ReportDistance * 2f);
+        StaleReportButtons.Clear();
+        foreach (var pair in ReportZones)
+            if (!VisibleReportButtons.Contains(pair.Key)) StaleReportButtons.Add(pair.Key);
+        foreach (var target in StaleReportButtons)
+        {
+            DestroyReportZone(ReportZones[target]);
+            ReportZones.Remove(target);
+        }
+    }
+
+    private static void DestroyReportZone(GameObject zone)
+    {
+        if (zone == null) return;
+        Material material = zone.GetComponent<Renderer>().sharedMaterial;
+        if (material != null) UnityEngine.Object.Destroy(material);
+        UnityEngine.Object.Destroy(zone);
     }
 
     public static void ClearReportZone()
     {
-        if (ReportZone != null)
-        {
-            Renderer renderer = ReportZone.GetComponent<Renderer>();
-            if (renderer != null && renderer.material != null) UnityEngine.Object.Destroy(renderer.material);
-            UnityEngine.Object.Destroy(ReportZone);
-        }
-        ReportZone = null;
+        foreach (var zone in ReportZones.Values) DestroyReportZone(zone);
+        ReportZones.Clear();
     }
 
+    private static float NextAntiReportScan, NextAntiReportAction;
+    private static bool AntiReportContact, HasSafeReportPosition;
+    private static Vector3 SafeReportPosition;
+    private static int AntiReportMethod;
 
-    private static float NextAntiReportScan;
-    private static float NextAntiReportAction;
-    private static bool AntiReportContact;
+    public static void SetAntiReportMethod(int index)
+    {
+        AntiReportMethod = Mathf.Clamp(index, 0, 2);
+        ResetAntiReport();
+    }
 
     public static void ResetAntiReport()
     {
-        NextAntiReportScan = 0f;
-        NextAntiReportAction = 0f;
-        AntiReportContact = false;
+        NextAntiReportScan = NextAntiReportAction = 0f;
+        AntiReportContact = HasSafeReportPosition = false;
     }
 
-    public static void AntiReportDisconnect()
+    public static void AntiReportDisconnect() => RunAntiReport(1);
+    public static void CustomAntiReport() => RunAntiReport(AntiReportMethod);
+
+    private static void RunAntiReport(int method)
     {
         if (Time.unscaledTime < NextAntiReportScan) return;
-        NextAntiReportScan = Time.unscaledTime + 0.05f;
-
+        NextAntiReportScan = Time.unscaledTime + 0.1f;
+        RefreshReportLines();
         if (NetworkSystem.Instance == null || !NetworkSystem.Instance.InRoom)
         {
-            AntiReportContact = false;
+            AntiReportContact = HasSafeReportPosition = false;
             return;
         }
-
-        VRRig? detected = FindNearbyReportRig();
-
-        if (detected == null)
+        if (method == 2 && PortTools.Ready)
         {
-            AntiReportContact = false;
-            return;
+            Vector3 body = GorillaLocomotion.GTPlayer.Instance.bodyCollider.transform.position;
+            bool away = false;
+            foreach (var line in ReportLines)
+            {
+                if (!IsMyReportLine(line)) continue;
+                if ((line.reportButton.transform.position - body).sqrMagnitude < 16f) { away = false; break; }
+                away = true;
+            }
+            if (away) { SafeReportPosition = body; HasSafeReportPosition = true; }
         }
-
+        VRRig? detected = FindNearbyReportRig();
+        if (detected == null) { AntiReportContact = false; return; }
         if (AntiReportContact || Time.unscaledTime < NextAntiReportAction) return;
-
         AntiReportContact = true;
-        NextAntiReportAction = Time.unscaledTime + 2f;
-
-        string playerName = GetReportPlayerName(detected);
-
-        SafetyMods.Toast($"[ANTI-REPORT] {playerName} is near your report button. Disconnecting.");
-
-        NetworkSystem.Instance.ReturnToSinglePlayer();
+        NextAntiReportAction = Time.unscaledTime + 3f;
+        string action = "";
+        if (method == 1)
+        {
+            action = " Disconnecting.";
+            NetworkSystem.Instance.ReturnToSinglePlayer();
+        }
+        else if (method == 2)
+        {
+            if (HasSafeReportPosition && PortTools.Ready)
+            {
+                PortTools.Teleport(SafeReportPosition);
+                action = " Returned to your last position away from the boards; still connected.";
+            }
+            else action = " No saved position away from the boards yet.";
+        }
+        SafetyMods.Toast($"[ANTI-REPORT] {GetReportPlayerName(detected)} is near your report button (not a confirmed report)." + action);
     }
 
     private static VRRig? FindNearbyReportRig()
     {
-        if (NetworkSystem.Instance == null || NetworkSystem.Instance.LocalPlayer == null)
-            return null;
-
-        if (GorillaScoreboardTotalUpdater.allScoreboardLines == null || VRRigCache.ActiveRigs == null)
-            return null;
-
+        RefreshReportLines();
+        if (NetworkSystem.Instance == null || !NetworkSystem.Instance.InRoom || VRRigCache.ActiveRigs == null) return null;
         float range = ReportDistance * ReportDistance;
-
-        foreach (GorillaPlayerScoreboardLine line in GorillaScoreboardTotalUpdater.allScoreboardLines)
+        foreach (var line in ReportLines)
         {
-            if (line == null || line.linePlayer != NetworkSystem.Instance.LocalPlayer || line.reportButton == null)
-                continue;
-
-            Vector3 position = line.reportButton.transform.position;
-
+            if (!IsMyReportLine(line)) continue;
+            Vector3 point = line.reportButton.transform.position;
             foreach (VRRig rig in VRRigCache.ActiveRigs)
             {
-                if (rig == null || rig == VRRig.LocalRig || rig.isLocal || rig.isOfflineVRRig)
-                    continue;
-
-                if (rig.leftHandTransform == null || rig.rightHandTransform == null)
-                    continue;
-
-                float left = (rig.leftHandTransform.position - position).sqrMagnitude;
-                float right = (rig.rightHandTransform.position - position).sqrMagnitude;
-
-                if (left <= range || right <= range)
-                    return rig;
+                if (rig == null || rig == VRRig.LocalRig || rig.isLocal || rig.isOfflineVRRig || rig.leftHandTransform == null || rig.rightHandTransform == null) continue;
+                if ((rig.leftHandTransform.position - point).sqrMagnitude <= range || (rig.rightHandTransform.position - point).sqrMagnitude <= range || (rig.leftHand.syncPos - point).sqrMagnitude <= range || (rig.rightHand.syncPos - point).sqrMagnitude <= range) return rig;
             }
         }
-
         return null;
     }
 
     private static string GetReportPlayerName(VRRig rig)
     {
-        try
-        {
-            PhotonView? view = Traverse.Create(rig).Field("photonView").GetValue() as PhotonView;
-            return view?.Owner?.NickName ?? "Another player";
-        }
-        catch
-        {
-            return "Another player";
-        }
+        string name = rig.Creator?.NickName ?? "Another player";
+        return name.Replace("<", "").Replace(">", "").Replace("\r", " ").Replace("\n", " ");
     }
 
 }

@@ -29,14 +29,16 @@ public static class GUIManager
     public static Key CloseAllInput = Key.LeftCtrl;
     public static readonly Key[] Inputs = { Key.LeftCtrl, Key.LeftAlt, Key.X, Key.DownArrow };
     private static readonly Dictionary<string, (Action<bool> Set, Func<bool> Get, Action? CreateGUI, Func<Rect>? Bounds)> Windows = new();
-    public static void Register(string name, Action<bool> setter, Func<bool> getter, Action? createGUI = null, Func<Rect>? bounds = null) => Windows[name] = (setter, getter, createGUI, bounds);
+    private static (Action<bool> Set, Func<bool> Get, Action? CreateGUI, Func<Rect>? Bounds)[] drawWindows = Array.Empty<(Action<bool>, Func<bool>, Action?, Func<Rect>?)>();
+    private static bool drawDirty = true;
+    public static void Register(string name, Action<bool> setter, Func<bool> getter, Action? createGUI = null, Func<Rect>? bounds = null) { Windows[name] = (setter, getter, createGUI, bounds); drawDirty = true; }
     public static bool ContainsPointer(Vector2 position)
     {
         foreach (var window in Windows.Values)
             if (window.Get() && window.Bounds != null && window.Bounds().Contains(position)) return true;
         return false;
     }
-    public static void Unregister(string name) => Windows.Remove(name);
+    public static void Unregister(string name) { if (Windows.Remove(name)) drawDirty = true; }
     public static bool HasVisibleWindows
     {
         get
@@ -48,7 +50,8 @@ public static class GUIManager
     }
     public static void CreateGUIs()
     {
-        foreach (var window in Windows.Values)
+        if (drawDirty) { drawWindows = Windows.Values.ToArray(); drawDirty = false; }
+        foreach (var window in drawWindows)
             if (window.Get()) window.CreateGUI?.Invoke();
     }
     public static void Toggle(string name) { if (Windows.TryGetValue(name, out var window)) window.Set(!window.Get()); }

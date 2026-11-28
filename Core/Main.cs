@@ -107,6 +107,11 @@ public sealed partial class Main : MonoBehaviour
     private void Start()
     {
         CanvasNotifyLib.InitCanvas();
+        if (ButtonManager.GetButton("Menu Alignment") is { } alignment)
+            ButtonManager.SetOption(alignment, 1);
+        gameObject.AddComponent<ChudOS.Mods.Settings.SharedMenuPresence>();
+        gameObject.AddComponent<ChudOS.Mods.Holdables.SharedHoldables>();
+        gameObject.AddComponent<ChudOS.Mods.Expansion.ExperimentalRoomGuard>();
         TelemetryManager.Initialize(gameObject);
         StartCoroutine(RestoreMenuState());
     }
@@ -165,6 +170,7 @@ public sealed partial class Main : MonoBehaviour
         }
         if (NeedsRefresh) { NeedsRefresh = false; RefreshPage(); }
         UpdateSoundboardControl();
+        UpdateLeaderboard();
         if (Time.unscaledTime - LastFpsTime >= 0.25f)
         {
             LastFpsTime = Time.unscaledTime;
@@ -469,7 +475,14 @@ public sealed partial class Main : MonoBehaviour
         if (MenuMain == null) return;
         foreach (GameObject go in PageObjects) if (go != null) { if (go.TryGetComponent(out TextMesh label)) MenuTextOriginal.Remove(label); Destroy(go); }
         PageObjects.Clear();
-        foreach (GameObject go in SearchObjects) if (go != null) go.SetActive(!SoundboardControlOpen);
+        foreach (GameObject go in SearchObjects) if (go != null) go.SetActive(!SoundboardControlOpen && !LeaderboardOpen);
+        if (LeaderboardOpen)
+        {
+            ClearKeyboard();
+            BuildLeaderboard();
+            RefreshThemeObjects();
+            return;
+        }
         if (SoundboardControlOpen)
         {
             ClearKeyboard();
@@ -483,7 +496,7 @@ public sealed partial class Main : MonoBehaviour
             SearchText.color = SearchManager.Query.Length == 0 ? SecondaryTextColor : TextColor;
             SearchText.characterSize = Mathf.Min(0.017f, 0.72f / Mathf.Max(3f, SearchText.text.Length * 3f));
         }
-        if (CategoryManager.IsSearching || !CategoryManager.IsHome)
+        if (CategoryManager.IsSearching || (!CategoryManager.IsHome && !CategoryManager.IsSettingsRoot))
         {
             var buttons = CategoryManager.GetVisibleButtons();
             for (int i = 0; i < buttons.Count; i++)
@@ -500,8 +513,15 @@ public sealed partial class Main : MonoBehaviour
         else
         {
             var categories = CategoryManager.GetVisibleCategories();
-            for (int i = 0; i < categories.Count; i++) MakeButton(categories[i], 0.057f - i * 0.29f, 0f, 0.90f, 0.23f, category: categories[i], track: PageObjects);
+            for (int i = 0; i < categories.Count; i++)
+            {
+                string category = categories[i];
+                string label = CategoryManager.IsSettingsRoot ? SettingsGroups.Name(category) : category;
+                MakeButton(label, 0.057f - i * 0.29f, 0f, 0.90f, 0.23f, category: category, track: PageObjects);
+            }
         }
+        if (!SearchManager.KeyboardVisible && SettingsGroups.IsGroup(CategoryManager.CurrentCategory))
+            ControlButton("Back to Settings", -0.71f, 0.22f, 0.46f, () => CategoryManager.Open(SettingsGroups.Root), height: 0.09f);
         if (SearchManager.Active && SearchManager.KeyboardVisible) CreateKeyboard();
         else ClearKeyboard();
         RefreshKeyboardQuery();
@@ -569,6 +589,7 @@ public sealed partial class Main : MonoBehaviour
         positionHand = null; positionDirty = true; previousUp = Vector3.up;
         IsMenuOpen = false; NeedsRefresh = false; Pending = false;
         SoundboardControlOpen = false;
+        ResetLeaderboard();
         SongTitle = SongArtist = null;
         SongElapsed = SongRemaining = SongStatus = SongPlaybackFallback = null;
         SongPlayIcon = SongPauseIcon = null;

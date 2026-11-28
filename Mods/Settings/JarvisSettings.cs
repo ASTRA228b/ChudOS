@@ -27,8 +27,8 @@ public static class JarvisSettings
     [MenuButton("Stop Jarvis Response", ButtonType.Press, Category = "Main", Order = 23, Notify = false)]
     public static void Stop() => JarvisManager.Cancel();
 
-    [MenuButton("Jarvis Provider", ButtonType.Option, Category = "Settings", Order = 310, Options = new[] { "Voice Assistant", "GPT Jarvis", "ChudGPT Jarvis" }, Notify = false)]
-    public static void SetProvider() { Provider = Index("Jarvis Provider"); JarvisManager.Cancel(); }
+    [MenuButton("Jarvis Provider", ButtonType.Option, Category = "Settings", Order = 310, Options = new[] { "Voice Assistant", "ChudGPT Jarvis" }, Notify = false)]
+    public static void SetProvider() { Provider = Index("Jarvis Provider"); JarvisManager.Restart(); }
     [MenuButton("ChudGPT Model", ButtonType.Option, Category = "Settings", Order = 311, Options = new[] { "Public", "Music", "Buggy", "700", "1300", "1500", "1600", "Ultimate", "Plus", "Pro", "Code", "Mega", "Plato", "Plato Mini" }, Notify = false)]
     public static void SetModel() { Model = Index("ChudGPT Model"); JarvisManager.Cancel(); }
     [MenuButton("Jarvis Activation", ButtonType.Option, Category = "Settings", Order = 312, Options = new[] { "Wake Word", "Push To Talk" }, Notify = false, Description = "Wake words stay active whenever Jarvis is ready. Push To Talk additionally enables the selected controller binding and hold-to-talk on F8.")]
@@ -65,7 +65,7 @@ public static class JarvisSettings
     public static void SetListenTime() => ListenSeconds = new[] { 12f, 8f, 20f, 30f }[Index("Jarvis Listening Time")];
     [MenuButton("Jarvis Silence Time", ButtonType.Option, Category = "Settings", Order = 324, Options = new[] { "3 Seconds", "2 Seconds", "5 Seconds", "8 Seconds" }, Notify = false)]
     public static void SetSilenceTime() => SilenceSeconds = new[] { 3f, 2f, 5f, 8f }[Index("Jarvis Silence Time")];
-    [MenuButton("Jarvis Recognition", ButtonType.Option, Category = "Settings", Order = 325, Options = new[] { "Balanced", "High Confidence Only", "Allow Low Confidence" }, Notify = false, Description = "Balanced accepts Medium and High. Allow Low Confidence also accepts uncertain final transcriptions, which may recognize the wrong command.")]
+    [MenuButton("Jarvis Recognition", ButtonType.Option, Category = "Settings", Order = 325, Options = new[] { "Balanced", "High Confidence Only", "Allow Low Confidence", "Headset Mic" }, Notify = false, Description = "Headset Mic uses local command recognition and accepts low-confidence registered phrases. Speak after Listening appears.")]
     public static void SetConfidence() => Confidence = Index("Jarvis Recognition");
     [MenuButton("Windows Microphone Settings", ButtonType.Press, Category = "Settings", Order = 326, Notify = false)]
     public static void OpenMicrophone() => System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("ms-settings:sound") { UseShellExecute = true });

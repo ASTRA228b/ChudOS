@@ -4,6 +4,8 @@
 
 # ChudOS
 
+> **Latest download: [V0.1.7 Beta.4](https://github.com/ASTRA228b/ChudOS/releases/tag/v0.1.7-beta.4)** - This is a beta build. Features can be buggy; the full 0.1.7 release is still being worked on.
+
 **Gorilla Tag mod menu — made by Astra.**
 
 ChudOS is a customizable mod menu for **Gorilla Tag on Windows PCVR**, with an in-game VR menu and mouse controls on desktop. Movement tools, player visuals, rig mods, music, macros, and local holdables are brought together in one menu.
@@ -14,7 +16,7 @@ ChudOS is a customizable mod menu for **Gorilla Tag on Windows PCVR**, with an i
 
 ## What's in the menu
 
-- **Jarvis:** spoken local menu commands, GPT Jarvis, and ChudGPT Jarvis with 14 model choices. Say the selected wake word, wait for the tone, then speak.
+- **Jarvis:** spoken local menu commands and ChudGPT Jarvis with 14 model choices. Say the selected wake word, wait for the tone, then speak.
 - **Movement:** platforms, flight, Wall Walk, Spider Man, Long Arms, Pull Mod, and more.
 - **Visuals and players:** name tags, highlights, tracers, particles, voice level bars, and an information overlay.
 - **Rig:** poses, animations, and player-targeting guns.

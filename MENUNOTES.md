@@ -6,6 +6,11 @@ Update history, detailed controls, behavior notes, and the full categorized butt
 
 Historical update entries describe their respective versions; newer entries take precedence.
 
+## V0.1.7 Final - planned update notes
+
+- **Jarvis providers:** temporarily removed GPT Jarvis and its retired hamburbur service. Voice Assistant and ChudGPT Jarvis remain available, including all 14 ChudGPT model choices. Saved GPT Jarvis selections return to Voice Assistant; saved ChudGPT selections are preserved.
+- **Room guard warning:** corrected the corrupted character in the confirmation button.
+
 ## New in V0.1.5 Final
 
 **Discord Rich Presence can cause FPS instability. Turn it off if you notice stuttering or FPS drops.**

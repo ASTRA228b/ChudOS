@@ -26,7 +26,8 @@ internal static class TagAllQueue
         if (emptyReason != null) return;
         if (VRRigCache.ActiveRigs == null) return;
         foreach (var rig in VRRigCache.ActiveRigs)
-            if (NetworkSafety.CanTagTarget(rig) && Seen.Add(rig)) Targets.Enqueue(rig);
+            if (rig != null && rig != VRRig.LocalRig && rig.Creator != null && Seen.Add(rig)) Targets.Enqueue(rig);
+        deadline = Time.unscaledTime + Mathf.Max(10f, Targets.Count * 2f);
         Seen.Clear();
     }
     internal static void Tick()
@@ -39,19 +40,20 @@ internal static class TagAllQueue
         while (count-- > 0)
         {
             var target = Targets.Dequeue();
-            if (!NetworkSafety.CanTagTarget(target)) continue;
+            if (target == null || target.Creator == null || !target.gameObject.activeInHierarchy || TagManager.IsTagged(target)) continue;
+            if (!NetworkSafety.CanTagTarget(target)) { Targets.Enqueue(target); continue; }
             if (NetworkSafety.TryTag(target)) submitted++;
-            else Targets.Enqueue(target);
+            Targets.Enqueue(target);
             break;
         }
-        if (Targets.Count == 0) Stop(true);
+        if (Targets.Count == 0 && !NetworkSafety.TagPending) Stop(true);
     }
     private static void Stop(bool notify)
     {
         int completed = submitted, remaining = Targets.Count;
         string? reason = emptyReason ?? NetworkSafety.TagReadiness();
         ButtonManager.SetEnabled("Tag All", false);
-        if (notify) SafetyMods.Toast(completed == 0 ? reason ?? "No nearby eligible tag requests were submitted." : $"Submitted {completed} nearby tag request(s)." + (remaining > 0 ? " Remaining requests timed out." : ""));
+        if (notify) SafetyMods.Toast(completed == 0 ? reason ?? "No eligible tag requests were submitted." : $"Submitted {completed} tag request(s)." + (remaining > 0 ? " Remaining requests timed out." : ""));
     }
-    internal static void Clear() { Targets.Clear(); Seen.Clear(); room = null; deadline = nextAttempt = 0f; submitted = 0; emptyReason = null; }
+    internal static void Clear() { NetworkSafety.CancelTag(); Targets.Clear(); Seen.Clear(); room = null; deadline = nextAttempt = 0f; submitted = 0; emptyReason = null; }
 }

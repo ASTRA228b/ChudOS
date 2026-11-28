@@ -23,7 +23,7 @@ internal sealed class PremadeHoldable : BetaFeature
     public static void EnablePremade() => Enable<PremadeHoldable>("Equip Premade Holdable");
     [MenuDisable("Equip Premade Holdable")]
     public static void DisablePremade() => Disable("Equip Premade Holdable");
-    [MenuButton("Premade Holdable", ButtonType.Option, Category = "Holdables", Order = 5, Options = new[] { "Toy Sword", "Toy Hammer", "Round Shield", "Magic Wand", "Banana", "Flower", "Toy Microphone", "ChudOS Flag", "Wooden Cross", "Bisexual Flag", "Gay Pride Flag", "Trans Flag" }, Notify = false)]
+    [MenuButton("Premade Holdable", ButtonType.Option, Category = "Holdables", Order = 5, Options = new[] { "Toy Sword", "Toy Hammer", "Round Shield", "Magic Wand", "Banana", "Flower", "Toy Microphone", "ChudOS Flag", "Wooden Cross", "Bisexual Flag", "Gay Pride Flag", "Trans Flag", "Lesbian Flag", "Pansexual Flag", "Asexual Flag", "Nonbinary Flag", "United States Flag", "Canada Flag", "Mexico Flag", "Brazil Flag", "United Kingdom Flag", "France Flag", "Germany Flag", "Spain Flag", "Italy Flag", "Netherlands Flag", "Sweden Flag", "Poland Flag", "Ukraine Flag", "Japan Flag", "Australia Flag", "Checkered Flag", "Pirate Flag" }, Notify = false)]
     public static void SelectModel() => selection = Mathf.Clamp(ButtonManager.GetButton("Premade Holdable")?.OptionIndex ?? 0, 0, BuiltinHoldables.Models.Length - 1);
 
     protected override void Tick()
@@ -37,8 +37,10 @@ internal sealed class PremadeHoldable : BetaFeature
             item.name = "ChudOS Equipped " + BuiltinHoldables.Models[model].Name; item.SetActive(true); Objects.Add(item);
             renderers = item.GetComponentsInChildren<Renderer>(true); appearance = -1;
             HoldableFeedback.Pulse(ExpansionPreferences.LeftHand);
+            SharedHoldables.Equip(this, ExpansionPreferences.LeftHand ? 0 : 1, BuiltinHoldables.Models[model].Id, item, Vector3.one);
         }
         if (item == null) return;
+        SharedHoldables.Equip(this, ExpansionPreferences.LeftHand ? 0 : 1, BuiltinHoldables.Models[model].Id, item, Vector3.one);
         Transform hand = ExpansionPreferences.LeftHand ? CreativeTools.Left : CreativeTools.Right;
         item.transform.SetPositionAndRotation(hand.TransformPoint(ExpansionPreferences.HoldableOffset), hand.rotation * Quaternion.Euler(ExpansionPreferences.HoldableRotation));
         item.transform.localScale = Vector3.one * ExpansionPreferences.HoldableSize;
@@ -49,6 +51,7 @@ internal sealed class PremadeHoldable : BetaFeature
     }
     protected override void Cleanup()
     {
+        SharedHoldables.RemoveOwner(this);
         if (item != null) item.SetActive(false);
         builtin.Dispose();
     }

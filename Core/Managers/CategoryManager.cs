@@ -29,6 +29,7 @@ public static class CategoryManager
     public static int PageNumber { get; private set; }
     public static int PageLimit = 3;
     public static bool IsHome => CurrentCategory == Home;
+    internal static bool IsSettingsRoot => CurrentCategory == SettingsGroups.Root;
     public static bool IsSearching => SearchManager.Active && SearchManager.Query.Length > 0;
     public static event Action? OnPageChanged;
 
@@ -36,13 +37,15 @@ public static class CategoryManager
     {
         foreach (string category in ButtonManager.GetCategories())
             if (!Categories.Any(c => string.Equals(c, category, StringComparison.OrdinalIgnoreCase))) Categories.Add(category);
+        SettingsGroups.Initialize();
         GoHome();
     }
 
 
     private static bool IsEnabledMod(ButtonManager.ButtonData button) => button.Type == ButtonType.Toggle && button.Enabled && !string.Equals(button.Category, "Settings", StringComparison.OrdinalIgnoreCase);
 
-    public static IReadOnlyList<string> GetVisibleCategories() => Categories.Skip(PageNumber * PageLimit).Take(PageLimit).ToList();
+    public static IReadOnlyList<string> GetVisibleCategories() =>
+        (IsSettingsRoot ? SettingsGroups.Names : Categories).Skip(PageNumber * PageLimit).Take(PageLimit).ToList();
 
     public static IReadOnlyList<ButtonManager.ButtonData> GetVisibleButtons()
     {
@@ -56,16 +59,19 @@ public static class CategoryManager
     {
         get
         {
-            int count = IsSearching ? SearchManager.Results.Count : IsHome ? Categories.Count : CurrentCategory == "Enabled Mods" ? ButtonManager.Buttons.Count(IsEnabledMod) : CategoryButtons().Count;
+            int count = IsSearching ? SearchManager.Results.Count : IsHome ? Categories.Count : IsSettingsRoot ? SettingsGroups.Names.Count : CurrentCategory == "Enabled Mods" ? ButtonManager.Buttons.Count(IsEnabledMod) : CategoryButtons().Count;
             return Mathf.Max(1, Mathf.CeilToInt(count / (float)PageLimit));
         }
     }
 
-    private static List<ButtonManager.ButtonData> CategoryButtons() => CurrentCategory == "Favorites" ? MenuPreferences.Favorites.ToList() : ButtonManager.GetCategory(CurrentCategory);
+    private static IReadOnlyList<ButtonManager.ButtonData> CategoryButtons() =>
+        SettingsGroups.IsGroup(CurrentCategory) ? SettingsGroups.Buttons(CurrentCategory) :
+        CurrentCategory == "Favorites" ? MenuPreferences.Favorites.ToList() : ButtonManager.GetCategory(CurrentCategory);
 
     public static void Open(string category, int page = 0)
     {
         string? match = Categories.FirstOrDefault(c => string.Equals(c, category, StringComparison.OrdinalIgnoreCase));
+        if (match == null && SettingsGroups.IsGroup(category)) match = category;
         if (match == null) return;
         SearchManager.Close();
         CurrentCategory = match;

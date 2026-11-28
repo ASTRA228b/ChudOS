@@ -1,0 +1,8 @@
+ChudOS beta.4 activity adaptations
+
+Eclipse activity files: https://github.com/HZMGTX/Eclipse-Menu/tree/29f0633/Mods
+Original copyright and GPL-3.0-or-later notices are retained in each adapted file.
+BuilderBlockLib: https://github.com/hamburbur-org/hamburbur/blob/93a115f/hamburbur/Libs/BuilderBlockLib.cs
+Native gadget and scene behavior reference: user-authorized Malachis_Menu_Reborn.dll (SHA256 956C6A0FF1F4DF0BE7ED84C3B8498E371EFD5A98C4403A6968E51E9EFD8F2378).
+Country flags: Assets/Flags/SOURCES.txt. No runtime asset downloads.
+New ChudOS integrations and workshops: Copyright (C) 2026 Astra, GPL-3.0-only.

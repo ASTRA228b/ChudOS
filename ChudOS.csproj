@@ -2,14 +2,15 @@
   <PropertyGroup>
     <AssemblyName>ChudOS</AssemblyName>
     <RootNamespace>ChudOS</RootNamespace>
-    <Version>0.1.6</Version>
-    <InformationalVersion Condition="'$(PublicRelease)' != 'true'">$(Version)-beta.1</InformationalVersion>
+    <Version>0.1.7</Version>
+    <InformationalVersion Condition="'$(PublicRelease)' != 'true'">$(Version)-beta.4</InformationalVersion>
     <InformationalVersion Condition="'$(PublicRelease)' == 'true'">$(Version)</InformationalVersion>
     <DefineConstants Condition="'$(PublicRelease)' == 'true'">$(DefineConstants);CHUDOS_PUBLIC_RELEASE</DefineConstants>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <GorillaTagDir Condition="'$(GorillaTagDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Gorilla Tag</GorillaTagDir>
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Assets\Flags\*.png" LogicalName="ChudOS.Flags.%(Filename)%(Extension)" />
     <EmbeddedResource Include="Assets\Icons\*.png" LogicalName="ChudOS.Icons.%(Filename)%(Extension)" />
     <EmbeddedResource Include="Assets\Languages\*.json" LogicalName="ChudOS.Languages.%(Filename)%(Extension)" />
   </ItemGroup>
@@ -95,30 +96,6 @@
     </Reference>
     <Reference Include="com.rlabrecque.steamworks.net">
       <HintPath>$(GorillaTagDir)\Gorilla Tag_Data\Managed\com.rlabrecque.steamworks.net.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="Fusion.Common">
-      <HintPath>$(GorillaTagDir)\Gorilla Tag_Data\Managed\Fusion.Common.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="Fusion.Log">
-      <HintPath>$(GorillaTagDir)\Gorilla Tag_Data\Managed\Fusion.Log.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="Fusion.Realtime">
-      <HintPath>$(GorillaTagDir)\Gorilla Tag_Data\Managed\Fusion.Realtime.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="Fusion.Runtime">
-      <HintPath>$(GorillaTagDir)\Gorilla Tag_Data\Managed\Fusion.Runtime.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="Fusion.Sockets">
-      <HintPath>$(GorillaTagDir)\Gorilla Tag_Data\Managed\Fusion.Sockets.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="Fusion.Unity">
-      <HintPath>$(GorillaTagDir)\Gorilla Tag_Data\Managed\Fusion.Unity.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="geometry3Sharp">
@@ -213,10 +190,6 @@
       <HintPath>$(GorillaTagDir)\BepInEx\core\MonoMod.Utils.dll</HintPath>
       <Private>false</Private>
     </Reference>
-    <Reference Include="NanoSockets">
-      <HintPath>$(GorillaTagDir)\Gorilla Tag_Data\Managed\NanoSockets.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
     <Reference Include="NativeGallery">
       <HintPath>$(GorillaTagDir)\Gorilla Tag_Data\Managed\NativeGallery.dll</HintPath>
       <Private>false</Private>
@@ -287,10 +260,6 @@
     </Reference>
     <Reference Include="PhotonVoice.API">
       <HintPath>$(GorillaTagDir)\Gorilla Tag_Data\Managed\PhotonVoice.API.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="PhotonVoice.Fusion">
-      <HintPath>$(GorillaTagDir)\Gorilla Tag_Data\Managed\PhotonVoice.Fusion.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="PhotonVoice.PUN">

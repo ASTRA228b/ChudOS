@@ -21,6 +21,7 @@ internal static class ExpansionAppearance
     private static readonly Texture2D?[] gradients = new Texture2D?[3];
     private static int revision = -1;
     private static float nextAnimation;
+    private static readonly Unity.Profiling.ProfilerMarker AnimationMarker = new("ChudOS.Menu.GradientAnimation");
     private static bool active, shaderWarning;
 
     internal static void Apply(Material?[] targets)
@@ -84,7 +85,9 @@ internal static class ExpansionAppearance
     }
     internal static void Tick()
     {
+        if (PerformanceSettings.Enabled) return;
         if (!active || !ChudOS.Core.Main.IsMenuOpen || ExpansionPreferences.Gradient == 0 || !ExpansionPreferences.AnimatedGradient || Time.unscaledTime < nextAnimation) return;
+        using var sample = AnimationMarker.Auto();
         nextAnimation = Time.unscaledTime + 0.05f;
         float movement = Mathf.Repeat(Time.unscaledTime * ExpansionPreferences.GradientSpeed, 2f);
         Vector2 offset = ExpansionPreferences.GradientDirection == 1 ? new Vector2(movement, 0f) : new Vector2(0f, movement);
