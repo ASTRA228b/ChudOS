@@ -4,7 +4,7 @@
 
 # ChudOS
 
-> **Latest download: [V0.1.7 Beta.4](https://github.com/ASTRA228b/ChudOS/releases/tag/v0.1.7-beta.4)** - This is a beta build. Features can be buggy; the full 0.1.7 release is still being worked on.
+> **Latest download: [V0.1.7 Beta.5](https://github.com/ASTRA228b/ChudOS/releases/tag/v0.1.7-beta.5)** - This is a beta build. Features can be buggy; the full 0.1.7 release is still being worked on.
 
 **Gorilla Tag mod menu — made by Astra.**
 

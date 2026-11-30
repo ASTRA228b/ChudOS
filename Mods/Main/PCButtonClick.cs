@@ -39,11 +39,9 @@ public static class PCButtonClick
         Cursor.visible = true;
         if (!mouse.leftButton.wasPressedThisFrame || Time.unscaledTime < nextClick || GunLib.Enabled) return;
         Vector2 position = mouse.position.ReadValue();
+        if (AstraCompanions.DesktopPointer.Blocked(-1, new Vector2(position.x, Screen.height - position.y))) return;
         if (SoundboardGUI.Visible && SoundboardGUI.Window.Contains(new Vector2(position.x, Screen.height - position.y))) return;
-        Camera? camera = null;
-        foreach (Camera candidate in Camera.allCameras)
-            if (candidate.isActiveAndEnabled && candidate.stereoTargetEye == StereoTargetEyeMask.None && candidate.targetTexture == null && (camera == null || candidate.depth > camera.depth)) camera = candidate;
-        camera ??= Camera.main;
+        Camera? camera = DesktopCameraLib.Get();
         if (camera == null) return;
         Ray ray = camera.ScreenPointToRay(position);
         int count = Physics.RaycastNonAlloc(ray, Hits, 100f, Physics.AllLayers, QueryTriggerInteraction.Collide);

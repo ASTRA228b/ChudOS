@@ -3,7 +3,7 @@
     <AssemblyName>ChudOS</AssemblyName>
     <RootNamespace>ChudOS</RootNamespace>
     <Version>0.1.7</Version>
-    <InformationalVersion Condition="'$(PublicRelease)' != 'true'">$(Version)-beta.4</InformationalVersion>
+    <InformationalVersion Condition="'$(PublicRelease)' != 'true'">$(Version)-beta.5</InformationalVersion>
     <InformationalVersion Condition="'$(PublicRelease)' == 'true'">$(Version)</InformationalVersion>
     <DefineConstants Condition="'$(PublicRelease)' == 'true'">$(DefineConstants);CHUDOS_PUBLIC_RELEASE</DefineConstants>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>

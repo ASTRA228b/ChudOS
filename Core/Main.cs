@@ -155,17 +155,16 @@ public sealed partial class Main : MonoBehaviour
             if (SearchManager.KeyboardVisible && IsMenuOpen) HandleSearchTyping(keyboard);
             else if (keyboard.hKey.wasPressedThisFrame) SwitchMenu(true);
         }
+        AstraCompanions.DesktopCursor.Tick(IsMenuOpen && OnPC);
         if (!IsMenuOpen || MenuMain == null) return;
         if (OnPC && PCamera != null)
         {
             RefreshDesktopKeyboardBounds();
 
-            if (Mouse.current?.leftButton.wasPressedThisFrame == true && !GUIManager.ContainsPointer(new Vector2(Mouse.current.position.ReadValue().x, Screen.height - Mouse.current.position.ReadValue().y)))
+            if (!DesktopCaptured && Application.isFocused && Mouse.current?.leftButton.wasPressedThisFrame == true && !AstraCompanions.DesktopPointer.Blocked(0, new Vector2(Mouse.current.position.ReadValue().x, Screen.height - Mouse.current.position.ReadValue().y)) && !GUIManager.ContainsPointer(new Vector2(Mouse.current.position.ReadValue().x, Screen.height - Mouse.current.position.ReadValue().y)))
             {
                 Ray ray = PCamera.ScreenPointToRay(Mouse.current.position.ReadValue());
-                if (Physics.Raycast(ray, out RaycastHit hit, 3f, 1 << 2, QueryTriggerInteraction.Collide) && hit.collider.TryGetComponent(out MenuButtonCollider button))
-                    button.Press();
-                else if (SearchManager.KeyboardVisible) { SearchManager.Blur(); RequestRefresh(); }
+                if (!DesktopPress(ray) && SearchManager.KeyboardVisible) { SearchManager.Blur(); RequestRefresh(); }
             }
         }
         if (NeedsRefresh) { NeedsRefresh = false; RefreshPage(); }
@@ -189,6 +188,7 @@ public sealed partial class Main : MonoBehaviour
     private void OnDestroy()
     {
         if (Instance != this) return;
+        AstraCompanions.DesktopCursor.Tick(false);
         ChudOS.Mods.Main.DiscordPresence.Stop();
         ChudOS.Mods.SoundBoard.SoundboardBindings.Disable();
         ChudOS.Mods.Player.VoiceLevelBars.DisableBars();
@@ -399,9 +399,7 @@ public sealed partial class Main : MonoBehaviour
     }
     private static void SetupDesktopCamera()
     {
-        GameObject found = GameObject.Find("Player Objects/Third Person Camera/Shoulder Camera");
-        PCamera = found != null ? found.GetComponent<Camera>() : null;
-        if (PCamera == null) PCamera = Camera.main;
+        PCamera = DesktopCameraLib.Get();
     }
     private static GameObject Cube(string name, Vector3 position, Vector3 size, Material? material, bool touchable = false)
     {

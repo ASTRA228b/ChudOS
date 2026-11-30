@@ -6,6 +6,14 @@ Update history, detailed controls, behavior notes, and the full categorized butt
 
 Historical update entries describe their respective versions; newer entries take precedence.
 
+## V0.1.7 Beta.5
+
+- Desktop menu clicks target active menu buttons directly, with synchronized colliders and a shared desktop-camera lookup.
+- ChudOS, ChudPad and ChudCast coordinate cursor ownership and pointer priority to prevent clicks reaching a menu behind another interface.
+- Optional ChudCast Menu View support: open ChudOS with H and ChudPad with O, then select Menu View in ChudCast to frame both panels side by side. Clicks in the preview are routed to the selected panel. The original menu placement stays unchanged.
+- PC Button Click uses the shared camera lookup without built-in-renderer stereo queries.
+- This is still a beta. Live game input, VR behavior and companion rendering need testing. No existing mods were removed.
+
 ## V0.1.7 Final - planned update notes
 
 - **Jarvis providers:** temporarily removed GPT Jarvis and its retired hamburbur service. Voice Assistant and ChudGPT Jarvis remain available, including all 14 ChudGPT model choices. Saved GPT Jarvis selections return to Voice Assistant; saved ChudGPT selections are preserved.
