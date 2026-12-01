@@ -19,6 +19,7 @@ internal static class SettingsGroups
             string group = button.Run.Method.DeclaringType?.Name switch
             {
                 "MenuThemes" or "CustomThemeSettings" or "ExpansionPreferences" => "Themes & Fonts",
+                "ControllerSettings" => "Input",
                 "MenuPositionSettings" or "KeyboardSettings" or "MenuFeedback" => "Menu Controls",
                 "JarvisSettings" => "Jarvis",
                 "SoundboardTextSettings" or "SoundboardBindings" => "Soundboard",

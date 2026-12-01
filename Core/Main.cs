@@ -64,7 +64,7 @@ public sealed partial class Main : MonoBehaviour
     private static GameObject? RightReference;
     private static SphereCollider? RightButtonCollider;
     private static Camera? PCamera;
-    private static bool OnPC, LastController, NeedsRefresh, Pending;
+    private static bool OnPC, NeedsRefresh, Pending;
     private static Material? BackgroundMat, MenuMat, ButtonMat, HeaderMat, BorderMat, DividerMat, SearchBorderMat, PressedMat;
     private static TextMesh? SearchText;
     private static readonly List<GameObject> PageObjects = new();
@@ -82,6 +82,9 @@ public sealed partial class Main : MonoBehaviour
         TranslationManager.Changed += RefreshLanguage;
         AstraCompanions.DesktopPanels.Register("ChudOS", () => IsMenuOpen && OnPC && MenuMain != null);
         ButtonManager.Initialize();
+        ChudOS.Mods.Settings.ControllerSettings.Initialize();
+        UnityEngine.XR.InputDevices.deviceConnected += ControllerChanged;
+        UnityEngine.XR.InputDevices.deviceDisconnected += ControllerChanged;
         CustomThemeManager.Initialize();
         MenuPreferences.Initialize();
         ChudOS.Mods.Settings.MenuThemes.Apply();
@@ -135,6 +138,12 @@ public sealed partial class Main : MonoBehaviour
         ArrayListGUI.CreateArray();
     }
 
+    private static readonly Unity.Profiling.ProfilerMarker InputMarker = new("ChudOS.Menu.Input");
+    private static readonly Unity.Profiling.ProfilerMarker LayoutMarker = new("ChudOS.Menu.DesktopLayout");
+    private static readonly Unity.Profiling.ProfilerMarker RefreshMarker = new("ChudOS.Menu.Refresh");
+    private readonly AstraCompanions.FaceButtonGate menuFace = new();
+    private void ControllerChanged(UnityEngine.XR.InputDevice device) => menuFace.Reset();
+
     private void Update()
     {
         ExpansionAppearance.Tick();
@@ -146,20 +155,25 @@ public sealed partial class Main : MonoBehaviour
         bool showGUI = GUIManager.HasVisibleWindows;
         if (gui != null && gui.enabled != showGUI) gui.enabled = showGUI;
 
-        Keyboard? keyboard = Keyboard.current;
-        BindSearchKeyboard(keyboard);
-        bool vrInput = ControllerInputPoller.instance != null && ControllerInputPoller.instance.leftControllerSecondaryButton;
-        if (vrInput && !LastController) SwitchMenu(false);
-        LastController = vrInput;
-        if (keyboard != null && !JarvisGUI.Editing && !CustomThemeGUI.Editing)
+        using (InputMarker.Auto())
         {
-            if (SearchManager.KeyboardVisible && IsMenuOpen) HandleSearchTyping(keyboard);
-            else if (keyboard.hKey.wasPressedThisFrame) SwitchMenu(true);
+            Keyboard? keyboard = Keyboard.current;
+            BindSearchKeyboard(keyboard);
+            bool wand = AstraCompanions.WandButtons.Enabled;
+            var poller = ControllerInputPoller.instance;
+            bool vrInput = poller != null && (poller.leftControllerSecondaryButton || wand && poller.leftControllerPrimaryButton);
+            if (menuFace.Tick(vrInput, poller != null, wand ? 1 : 0)) SwitchMenu(false);
+            if (keyboard != null && !JarvisGUI.Editing && !CustomThemeGUI.Editing)
+            {
+                if (SearchManager.KeyboardVisible && IsMenuOpen) HandleSearchTyping(keyboard);
+                else if (keyboard.hKey.wasPressedThisFrame) SwitchMenu(true);
+            }
+            AstraCompanions.DesktopCursor.Tick(IsMenuOpen && OnPC);
         }
-        AstraCompanions.DesktopCursor.Tick(IsMenuOpen && OnPC);
         if (!IsMenuOpen || MenuMain == null) return;
         if (OnPC && PCamera != null)
         {
+            using var layoutSample = LayoutMarker.Auto();
             RefreshDesktopKeyboardBounds();
 
             if (!DesktopCaptured && Application.isFocused && Mouse.current?.leftButton.wasPressedThisFrame == true && !AstraCompanions.DesktopPointer.Blocked(0, new Vector2(Mouse.current.position.ReadValue().x, Screen.height - Mouse.current.position.ReadValue().y)) && !GUIManager.ContainsPointer(new Vector2(Mouse.current.position.ReadValue().x, Screen.height - Mouse.current.position.ReadValue().y)))
@@ -168,7 +182,7 @@ public sealed partial class Main : MonoBehaviour
                 if (!DesktopPress(ray) && SearchManager.KeyboardVisible) { SearchManager.Blur(); RequestRefresh(); }
             }
         }
-        if (NeedsRefresh) { NeedsRefresh = false; RefreshPage(); }
+        if (NeedsRefresh) { using var refreshSample = RefreshMarker.Auto(); NeedsRefresh = false; RefreshPage(); }
         UpdateSoundboardControl();
         UpdateLeaderboard();
         if (Time.unscaledTime - LastFpsTime >= 0.25f)
@@ -189,6 +203,9 @@ public sealed partial class Main : MonoBehaviour
     private void OnDestroy()
     {
         if (Instance != this) return;
+        UnityEngine.XR.InputDevices.deviceConnected -= ControllerChanged;
+        UnityEngine.XR.InputDevices.deviceDisconnected -= ControllerChanged;
+        AstraCompanions.WandButtons.Remove("ChudOS");
         AstraCompanions.DesktopPanels.Remove("ChudOS");
         AstraCompanions.DesktopCursor.Tick(false);
         ChudOS.Mods.Main.DiscordPresence.Stop();

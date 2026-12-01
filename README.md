@@ -4,7 +4,7 @@
 
 # ChudOS
 
-> **Latest public release: [0.1.7 Beta.6](https://github.com/ASTRA228b/ChudOS/releases/tag/v0.1.7-beta.6).** ChudOS remains in beta. The new desktop companion layout still needs in-game verification.
+> **Latest public release: [0.1.7 Beta.7](https://github.com/ASTRA228b/ChudOS/releases/tag/v0.1.7-beta.7).** ChudOS remains in beta. The new desktop companion layout still needs in-game verification.
 
 **Gorilla Tag mod menu — made by Astra.**
 
@@ -34,7 +34,7 @@ Search for buttons, save favorites, and use the array list to see enabled mods. 
 ## Installation
 
 1. Set up BepInEx for the Windows PC version of Gorilla Tag.
-2. Download **ChudOS.dll** from the [0.1.7 Beta.6 release](https://github.com/ASTRA228b/ChudOS/releases/tag/v0.1.7-beta.6).
+2. Download **ChudOS.dll** from the [0.1.7 Beta.7 release](https://github.com/ASTRA228b/ChudOS/releases/tag/v0.1.7-beta.7).
 3. Replace your previous ChudOS DLL in `Gorilla Tag/BepInEx/plugins`. Remove duplicate ChudOS copies from subfolders.
 4. Restart Gorilla Tag.
 
@@ -60,3 +60,5 @@ For every button by category, individual controls, macro settings, and update hi
 ChudOS is licensed under [GPL-3.0-only](LICENSE). Included runtime license notices are in [ThirdParty](ThirdParty).
 
 When both desktop menus are open, ChudOS fits on the left and ChudPad fits on the right with its icon dock. Close either menu to restore the other's standalone placement. Desktop keys remain H for ChudOS and O for ChudPad.
+
+Wand compatibility: enable HTC Wand Mode in ChudOS Settings > Input or ChudPad Settings > Input. While either loaded companion enables it, the left face button opens ChudOS and the right face button opens ChudPad, independent of pad hand. Release the button after changing modes or reconnecting. Each mod saves its own switch automatically.

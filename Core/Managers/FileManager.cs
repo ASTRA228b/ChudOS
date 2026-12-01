@@ -221,7 +221,7 @@ public static class FileManager
                 if (saved == null || string.IsNullOrWhiteSpace(saved.Name)) continue;
 
                 var button = ButtonManager.GetButton(saved.Name);
-                if (button == null || button.Type != ButtonType.Toggle || (saved.Enabled && button.Category == "Detected")) continue;
+                if (button == null || button.Type != ButtonType.Toggle || button.Name == "HTC Wand Mode" || (saved.Enabled && button.Category == "Detected")) continue;
 
                 ButtonManager.SetEnabled(button, saved.Enabled);
                 restoredToggles++;

@@ -12,6 +12,7 @@ internal static class DesktopCursor
     private static bool owned;
     internal static void Tick(bool visible)
     {
+        if (!visible && !owned) return;
         var state = AppDomain.CurrentDomain.GetData(Key) as object[];
         if (visible && Application.isFocused)
         {
@@ -24,7 +25,11 @@ internal static class DesktopCursor
                 }
                 ((HashSet<object>)state[0]).Add(Owner); owned = true;
             }
-            if (Mouse.current?.rightButton.isPressed != true) { Cursor.lockState = CursorLockMode.None; Cursor.visible = true; }
+            if (Mouse.current?.rightButton.isPressed != true)
+            {
+                if (Cursor.lockState != CursorLockMode.None) Cursor.lockState = CursorLockMode.None;
+                if (!Cursor.visible) Cursor.visible = true;
+            }
             return;
         }
         if (!owned || state == null) return;
