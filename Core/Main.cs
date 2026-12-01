@@ -80,6 +80,7 @@ public sealed partial class Main : MonoBehaviour
         FileManager.Initialize(this);
         TranslationManager.Initialize(this);
         TranslationManager.Changed += RefreshLanguage;
+        AstraCompanions.DesktopPanels.Register("ChudOS", () => IsMenuOpen && OnPC && MenuMain != null);
         ButtonManager.Initialize();
         CustomThemeManager.Initialize();
         MenuPreferences.Initialize();
@@ -188,6 +189,7 @@ public sealed partial class Main : MonoBehaviour
     private void OnDestroy()
     {
         if (Instance != this) return;
+        AstraCompanions.DesktopPanels.Remove("ChudOS");
         AstraCompanions.DesktopCursor.Tick(false);
         ChudOS.Mods.Main.DiscordPresence.Stop();
         ChudOS.Mods.SoundBoard.SoundboardBindings.Disable();

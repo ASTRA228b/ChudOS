@@ -4,7 +4,7 @@
 
 # ChudOS
 
-> **Latest download: [V0.1.7 Beta.5](https://github.com/ASTRA228b/ChudOS/releases/tag/v0.1.7-beta.5)** - This is a beta build. Features can be buggy; the full 0.1.7 release is still being worked on.
+> **Latest public release: [0.1.7 Beta.6](https://github.com/ASTRA228b/ChudOS/releases/tag/v0.1.7-beta.6).** ChudOS remains in beta. The new desktop companion layout still needs in-game verification.
 
 **Gorilla Tag mod menu — made by Astra.**
 
@@ -34,7 +34,7 @@ Search for buttons, save favorites, and use the array list to see enabled mods. 
 ## Installation
 
 1. Set up BepInEx for the Windows PC version of Gorilla Tag.
-2. Download **ChudOS.dll** from the [v0.1.5 release](https://github.com/ASTRA228b/ChudOS/releases/tag/v0.1.5).
+2. Download **ChudOS.dll** from the [0.1.7 Beta.6 release](https://github.com/ASTRA228b/ChudOS/releases/tag/v0.1.7-beta.6).
 3. Replace your previous ChudOS DLL in `Gorilla Tag/BepInEx/plugins`. Remove duplicate ChudOS copies from subfolders.
 4. Restart Gorilla Tag.
 
@@ -58,3 +58,5 @@ For every button by category, individual controls, macro settings, and update hi
 ## License
 
 ChudOS is licensed under [GPL-3.0-only](LICENSE). Included runtime license notices are in [ThirdParty](ThirdParty).
+
+When both desktop menus are open, ChudOS fits on the left and ChudPad fits on the right with its icon dock. Close either menu to restore the other's standalone placement. Desktop keys remain H for ChudOS and O for ChudPad.

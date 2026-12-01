@@ -24,6 +24,7 @@ public sealed partial class Main
     private Keyboard? searchKeyboard;
     private static float KeyboardY, KeyboardZ, KeyboardHeight, KeyboardWidth;
     private static int keyboardScreenWidth = -1, keyboardScreenHeight = -1;
+    private static bool desktopBesidePad;
 
     public static void RefreshKeyboardLayout() { ClearKeyboard(); RequestRefresh(); }
     private static void CreateKeyboard()
@@ -81,22 +82,24 @@ public sealed partial class Main
     private static void RefreshDesktopKeyboardBounds(bool force = false)
     {
         if (!OnPC || MenuMain == null || PCamera == null) return;
-        if (!force && keyboardScreenWidth == Screen.width && keyboardScreenHeight == Screen.height) return;
+        bool beside = AstraCompanions.DesktopPanels.Visible("ChudPad");
+        if (!force && keyboardScreenWidth == Screen.width && keyboardScreenHeight == Screen.height && desktopBesidePad == beside) return;
+        desktopBesidePad = beside;
         keyboardScreenWidth = Screen.width; keyboardScreenHeight = Screen.height;
         var menu = MenuMain.transform;
-        if (!KeyboardBuilt)
+        if (!KeyboardBuilt && !beside)
         {
             menu.localScale = DesktopMenuScale;
             menu.localPosition = new Vector3(-0.12f, -0.02f, 0.8f);
             return;
         }
-        float minY = Mathf.Min(-1.14f, KeyboardY - KeyboardHeight / 2f), maxY = Mathf.Max(1.14f, KeyboardY + KeyboardHeight / 2f);
-        float minZ = Mathf.Min(-0.53f, KeyboardZ - KeyboardWidth / 2f), maxZ = Mathf.Max(0.53f, KeyboardZ + KeyboardWidth / 2f);
+        float minY = KeyboardBuilt ? Mathf.Min(-1.14f, KeyboardY - KeyboardHeight / 2f) : -1.14f, maxY = KeyboardBuilt ? Mathf.Max(1.14f, KeyboardY + KeyboardHeight / 2f) : 1.14f;
+        float minZ = KeyboardBuilt ? Mathf.Min(-0.54f, KeyboardZ - KeyboardWidth / 2f) : -.54f, maxZ = KeyboardBuilt ? Mathf.Max(0.54f, KeyboardZ + KeyboardWidth / 2f) : .54f;
         float halfHeight = PCamera.orthographic ? PCamera.orthographicSize : Mathf.Tan(PCamera.fieldOfView * 0.5f * Mathf.Deg2Rad) * 0.7f;
-        float factor = Mathf.Min(1f, Mathf.Min(halfHeight * 1.8f / ((maxY - minY) * DesktopMenuScale.y), halfHeight * PCamera.aspect * 1.8f / ((maxZ - minZ) * DesktopMenuScale.z)));
+        float factor = Mathf.Min(1f, Mathf.Min(halfHeight * 1.8f / ((maxY - minY) * DesktopMenuScale.y), halfHeight * PCamera.aspect * (beside ? .85f : 1.8f) / ((maxZ - minZ) * DesktopMenuScale.z)));
         if (float.IsNaN(factor) || float.IsInfinity(factor) || factor <= 0f) return;
         menu.localScale = DesktopMenuScale * factor;
-        menu.localPosition = new Vector3(-(minZ + maxZ) * DesktopMenuScale.z * factor / 2f, -(minY + maxY) * DesktopMenuScale.y * factor / 2f, 0.8f);
+        menu.localPosition = new Vector3((beside ? -halfHeight * PCamera.aspect * .475f : 0) + (beside ? 1 : -1) * (minZ + maxZ) * DesktopMenuScale.z * factor / 2f, -(minY + maxY) * DesktopMenuScale.y * factor / 2f, 0.8f);
     }
 
     private void BindSearchKeyboard(Keyboard? keyboard)
