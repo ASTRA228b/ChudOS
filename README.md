@@ -31,6 +31,52 @@ ChudOS is a customizable mod menu for **Gorilla Tag on Windows PCVR**, with an i
 
 Search for buttons, save favorites, and use the array list to see enabled mods. Settings lets you customize the menu and individual mods without editing source code.
 
+## Compatibility
+
+These DLLs target **Gorilla Tag on Windows PC / PCVR with BepInEx 5**. A Quest or Pico headset must connect to the Windows PC game; the DLL is not a standalone-headset installation.
+
+**Status key:** ✅ Supported target / implemented input path · ⚠️ Setup or feature restrictions · ❌ Unsupported native target · ❔ Untested.
+
+A supported code path is not a completed hardware test. Headsets below stay untested unless a specific headset/controller setup has been verified. Compatibility can also change after game updates.
+
+### Operating systems
+
+| Operating system / mode | Desktop menu | PCVR menu | Mods and integrations |
+| --- | :---: | :---: | --- |
+| Windows 10 | ✅ Targeted | ✅ Targeted | ⚠️ Feature-dependent |
+| Windows 11 | ✅ Targeted | ✅ Targeted | ⚠️ Feature-dependent |
+| Linux through a Windows compatibility layer | ❔ Untested | ❔ Untested | ⚠️ Windows integrations are not verified |
+| Native Linux | ❌ No native build | ❌ No native build | ❌ Not a supported target |
+| Native macOS | ❌ No native build | ❌ No native build | ❌ Not a supported target |
+| Standalone Quest / Pico (Android) | ❌ PC DLL only | ❌ PC DLL only | ❌ Requires the Windows PC game |
+
+Jarvis speech, media controls and external services depend on your Windows setup, microphone and service availability.
+
+### Headsets and controllers
+
+This table refers to a **Windows PCVR connection**, not standalone play. The headset name alone does not confirm its controller bindings, runtime or feature support.
+
+| Headset | Menu | Mods | Notes |
+| --- | :---: | :---: | --- |
+| Oculus Rift | ❔ Untested | ❔ Untested | Verify controller bindings and PCVR runtime. |
+| Oculus Rift S | ❔ Untested | ❔ Untested | Verify controller bindings and PCVR runtime. |
+| Quest 1 | ❔ Untested | ❔ Untested | Windows PCVR connection required. |
+| Quest 2 | ❔ Untested | ❔ Untested | Windows PCVR connection required. |
+| Quest Pro | ❔ Untested | ❔ Untested | Windows PCVR connection required. |
+| Quest 3 / 3S | ❔ Untested | ❔ Untested | Windows PCVR connection required. |
+| Pico 4 / Pro | ❔ Untested | ❔ Untested | Windows PCVR connection and working bindings required. |
+| Pico 4 Ultra | ❔ Untested | ❔ Untested | Windows PCVR connection and working bindings required. |
+| Valve Index | ❔ Untested | ❔ Untested | Verify face-button bindings and PCVR runtime. |
+| HTC Vive / Vive Pro / Vive Pro 2 with Wands | ⚠️ Wand Mode | ❔ Untested | Dedicated input handling exists; live hardware verification is pending. |
+| HP Reverb G1 / G2 | ❔ Untested | ❔ Untested | Verify runtime availability and controller bindings. |
+| Oculus Go | ❌ Not targeted | ❌ Not targeted | No standalone build or dedicated Go input support. |
+
+Press **H** on desktop. On standard controllers, use the **left secondary button** (Y on Quest-style controllers).
+
+For **HTC Wands**, enable **HTC Wand Mode** in Settings > Input in either companion. The left face button opens ChudOS; the right face button is reserved for ChudPad when both are loaded. Release the button after switching modes or reconnecting. This setting handles overlapping primary/secondary face-button input; it does not make every feature compatible with every controller.
+
+To report compatibility, include the mod version, Windows version, headset, controllers, connection/runtime, and which menu or feature you tested. Do not treat a successful menu opening as confirmation that every mod works.
+
 ## Installation
 
 1. Set up BepInEx for the Windows PC version of Gorilla Tag.
