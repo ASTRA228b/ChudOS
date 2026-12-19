@@ -90,10 +90,10 @@ internal sealed class DiscordPresence : MonoBehaviour
     }
     internal static RichPresence BuildPresence(string state, Timestamps started) => new()
     {
-        Details = "ChudOS · Gorilla Tag · v" + Constantss.Version,
+        Details = "ChudOS · Gorilla Tag · v" + Constantss.DisplayVersion,
         State = state,
         Timestamps = started,
-        Assets = new DiscordRPC.Assets { LargeImageKey = LogoUrl, LargeImageText = "ChudOS v" + Constantss.Version + " · Made by Astra" },
+        Assets = new DiscordRPC.Assets { LargeImageKey = LogoUrl, LargeImageText = "ChudOS v" + Constantss.DisplayVersion + " · Made by Astra" },
         Buttons = new[]
         {
             new DiscordRPC.Button { Label = "Download ChudOS", Url = "https://github.com/ASTRA228b/ChudOS/releases" },

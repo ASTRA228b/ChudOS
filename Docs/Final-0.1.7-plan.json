@@ -1,0 +1,342 @@
+{
+  "Title": "ChudOS 0.1.7 Final: projectile/network repair and 700+ mod expansion",
+  "Date": "2026-12-14",
+  "Status": "All 111 candidates have compiled preview implementations installed locally. Three additional tools reconcile the filtered catalog total to 700 entries. Live validation remains outstanding.",
+  "Counting": {
+    "UserBaseline": 508,
+    "InstalledNonSettingsRegistrations": 519,
+    "SettingsRegistrations": 247,
+    "RawRegistrations": 766,
+    "PlannedAdditions": 200,
+    "TargetFromUserBaseline": 708,
+    "Reconciliation": "519 includes status/navigation/control registrations. Reconcile runtime feature count before advertising a release total.",
+    "Rules": [
+      "Count distinct implemented and verified features only",
+      "Do not count settings, navigation, aliases, individual cosmetic variants, fixes, or existing features twice",
+      "Check behavior as well as names; merge overlapping candidates and replace their slots",
+      "Latest future scope is 111 proposed additions in Final-0.1.7-next-111.json; do not present historical budgets or proposed registrations as verified working features."
+    ],
+    "HistoricalBaselineNote": "The original 508/519 baseline and 200-addition budget describe the prior planning revision. Current registrations and latest requested 111-candidate future scope are in Next111Revision."
+  },
+  "Constraints": [
+    "Keep existing features and fix reported failures",
+    "No weather additions",
+    "Preserve user settings and migrate compatible shared-state versions",
+    "No crash, kick, report-spam, authentication/ban bypass, or anti-cheat evasion additions",
+    "Native game networking remains distinct from opt-in ChudOS companion replicas",
+    "Do not claim local previews are networked",
+    "Local changes and builds authorized on 2026-12-14. No commit, push or release publication requested."
+  ],
+  "Sources": [
+    {
+      "Name": "ii menu",
+      "URL": "https://tianjo.cc/goldentrophy/iis.Stupid.Menu",
+      "Commit": "d111ccdcbd02b90f1ba9fc74e3d05eafc347d00a",
+      "Scope": "Projectile catalog/resolution, projectile category implementation, menu snapshots, movement/fun/rope/audio entry points",
+      "Reuse": "GPL-3.0-or-later: preserve applicable notices for any actual code reuse; implement ChudOS-specific systems"
+    },
+    {
+      "Name": "Hamburbur",
+      "URL": "https://github.com/hamburbur-org/hamburbur",
+      "Commit": "886551c1dea38c4a0321f27ea6769dd8db531883",
+      "Scope": "ProjectileSpray, Echolocation, BlockTools, TagLagDetector and category inventories",
+      "Reuse": "Current repository license is CC BY-NC-ND 4.0: feature inspiration only; no direct code or asset ports"
+    },
+    {
+      "Name": "Poison",
+      "URL": "https://github.com/heycanihavethis/Poison",
+      "Commit": "555e049cadf075f3ebef402b036987be1dfe6bbf",
+      "Scope": "Projectile send/cache paths, movement/visual/audio implementations and entry points",
+      "Reuse": "GPL source; validate game API drift and preserve applicable attribution for actual reuse"
+    },
+    {
+      "Name": "Seralyth",
+      "URL": "https://github.com/Seralyth/Seralyth-Menu",
+      "Commit": "12b416fb7c3ced3d7004565c60164583b211d247",
+      "Scope": "Projectile send/input paths and movement/visual/audio entry points",
+      "Reuse": "Archived reference, not evidence of current game compatibility; GPL obligations apply to actual reuse"
+    },
+    {
+      "Name": "Malachi",
+      "Path": "Downloads/Malachis_Menu_Reborn.dll",
+      "Status": "File absent on recheck; no replacement found in Downloads or Codex attachments. Metadata only: 252 types; assembly version 1.0.0.0. Subsequent decompiler access was blocked by Windows security as virus or potentially unwanted software; no bypass attempted.",
+      "Next": "Review an authorized source archive when available; do not restore or security-exclude a blocked binary to bypass protection.",
+      "SHA256": "1BA9060D289CA5BE9A900B2A1A00F156681DF265518AEA8904864B3EF047F8FA"
+    }
+  ],
+  "Workstreams": [
+    {
+      "Priority": 1,
+      "Name": "Projectile repair",
+      "Confirmed": "Projectile Gun and Pattern Emitter are explicitly local-only; ThrowableSpam uses a separate native release pipeline",
+      "Tasks": [
+        "One stable-ID catalog with per-hand asynchronous resolution and invalidation",
+        "Shared launch service for existing projectile mods",
+        "Separate local/native/opt-in companion modes with honest visibility labels",
+        "Use current supported native creation/release lifecycle and ownership",
+        "Bound rates, lifetimes and pooled objects; restore owned temporary state",
+        "Diagnostic reasons and observer verification"
+      ]
+    },
+    {
+      "Priority": 2,
+      "Name": "Companion networking",
+      "Tasks": [
+        "Shared capability/version advertisement with explicit opt-in",
+        "Initial snapshot on join/late join/re-enable and room change",
+        "Persistent holdable/menu state separate from transient hand movement",
+        "Sequence numbers, interpolation, stale-state expiration and bounded payload parsing",
+        "Remove fixed 16-peer assumptions within a measured current-room cap",
+        "Send ghost hand poses independently of local guide visibility",
+        "Retry asset/rig readiness, handle unequip/disconnect/opt-out",
+        "Add optional remote menu rendering without remote mod execution",
+        "Visible diagnostics for compatible peers, consent, missing models and received updates"
+      ]
+    },
+    {
+      "Priority": 3,
+      "Name": "Candidate specification and expansion",
+      "Targets": {
+        "Movement": 12,
+        "Rig": 8,
+        "Player": 8,
+        "Visuals": 12,
+        "Fun": 15,
+        "Holdables": 12,
+        "Room": 10,
+        "Safety": 8,
+        "Spammers": 8,
+        "Soundboard": 5,
+        "Macros": 10,
+        "Main": 3
+      },
+      "ShortlistStatus": "Supersedes the historical shortlist: 111 concrete candidate records with behavior, difference from existing features and category acceptance gates. Detailed control cases and live feasibility remain implementation gates.",
+      "RemainingCandidateSpecifications": 0,
+      "CandidateRecordRequirements": [
+        "Stable ID and category",
+        "Player-visible behavior and why existing mods do not already provide it",
+        "Original design or precise source provenance",
+        "Local/native/companion visibility and prerequisites",
+        "Inputs for desktop/VR and conflict handling",
+        "Disable/leave/reload cleanup",
+        "Performance/network budget",
+        "Verification scenario and implementation status"
+      ],
+      "HistoricalTargets": {
+        "Movement": 20,
+        "Rig": 15,
+        "Player": 15,
+        "Visuals": 25,
+        "Fun": 25,
+        "Holdables": 20,
+        "Room": 20,
+        "Safety": 15,
+        "Spammers": 15,
+        "Soundboard": 10,
+        "Macros": 15,
+        "Main": 5
+      },
+      "HistoricalFirstShortlist": {
+        "Movement": [
+          "Ski Pole Locomotion",
+          "Roller Skates",
+          "Charge Jump",
+          "Directional Jump Jets",
+          "Hoverboard Cruise Control"
+        ],
+        "Rig": [
+          "Seated Rig Calibration",
+          "Slope-Aligned Rig",
+          "Prop-Aware Hand Poses",
+          "Procedural Crouch Rig",
+          "Grounded Footstep Rig"
+        ],
+        "Player": [
+          "Mute Gun",
+          "Personal Space Bubble",
+          "Cosmetic Comparison Board",
+          "Consent-Based High-Five Tracker",
+          "Social Distance Audio Mixer"
+        ],
+        "Visuals": [
+          "Echolocation",
+          "Motion Comfort Vignette",
+          "Accessibility Contrast Mode",
+          "Waterline Visualizer",
+          "Rope Tension Overlay"
+        ],
+        "Fun": [
+          "Pinball Table",
+          "Table Tennis",
+          "Shuffleboard",
+          "Skeeball",
+          "Whack-a-Mole"
+        ],
+        "Holdables": [
+          "Pocket Compass",
+          "Magnifying Glass",
+          "Handheld Stopwatch",
+          "Bubble Level",
+          "Laser Distance Meter"
+        ],
+        "Room": [
+          "Team Draft Board",
+          "Room Tournament Bracket",
+          "Voice Turn Queue",
+          "Room Vote Board",
+          "Spectator Queue"
+        ],
+        "Safety": [
+          "Photosensitivity Guard",
+          "Stuck Input Recovery",
+          "Personal Audio Exposure Meter",
+          "Frame Spike Capture",
+          "Replica Quarantine"
+        ],
+        "Spammers": [
+          "Projectile Target Painter",
+          "Projectile Ricochet Course",
+          "Projectile Catch Challenge",
+          "Projectile Ring Gate Course",
+          "Projectile Burst Sequencer"
+        ],
+        "Soundboard": [
+          "Soundboard Equalizer",
+          "Soundboard Compressor",
+          "Soundboard Reverb",
+          "Soundboard Ducking",
+          "Beat-Synced Sample Pads"
+        ],
+        "Macros": [
+          "Branching Macro Routes",
+          "Conditional Macro Triggers",
+          "Macro Dry Run",
+          "Macro Step Debugger",
+          "Macro Segment Retiming"
+        ],
+        "Main": [
+          "Streamer Privacy Mode",
+          "Timed Mod Sessions",
+          "In-Game Notepad",
+          "Task Reminders",
+          "Input Event Recorder"
+        ]
+      },
+      "CanonicalBacklog": "Final-0.1.7-next-111.json"
+    },
+    {
+      "Priority": 4,
+      "Name": "Release qualification",
+      "Tasks": [
+        "Verify existing projectile repairs with another client",
+        "Two-client native visibility tests and three-client late join/opt-out tests",
+        "Test stock client and mixed ChudOS versions",
+        "Desktop, left/right VR hands, HTC wand input tests",
+        "Room changes, reconnects, missing assets, invalid payload and high-latency tests",
+        "Measure idle/active CPU, allocation, object counts and networking traffic against beta baseline",
+        "Verify mod inventory excludes settings/navigation/duplicates and has at least 700 implemented qualifying features",
+        "Publish a release candidate before final; only advertise validated features"
+      ]
+    }
+  ],
+  "NextBatch": "Playtest native equipment, desktop controls, left/right PCVR and HTC wand inputs, cleanup, multi-client late join/opt-out and measured CPU/GC/network budgets before final release.",
+  "ImplementationProgress": {
+    "Date": "2026-12-14",
+    "Backup": "Source Backups/ChudOS-before-final-expansion-20261214-090300",
+    "BackupVerifiedFiles": 317,
+    "GitHistoryBundleIncluded": true,
+    "PreviousDLLBackedUp": true,
+    "VersionChanged": true,
+    "OldRegistrations": 766,
+    "CurrentRegistrations": 848,
+    "SettingsRegistrations": 251,
+    "NonSettingsRegistrations": 597,
+    "AddedNonSettingsRegistrations": 78,
+    "NewlyExposedExistingActivities": 53,
+    "NewImplementations": 25,
+    "MissingOldButtonNames": 0,
+    "DuplicateButtonNames": 0,
+    "InvalidButtonMethodSignatures": 0,
+    "WeatherRegistrationsBefore": 3,
+    "WeatherRegistrationsAfter": 3,
+    "RemainingOf200AdditionBudget": 122,
+    "Verified700PlusRelease": false,
+    "BuildWarnings": 0,
+    "BuildErrors": 0,
+    "ProtocolChecks": 40,
+    "InGameValidated": false,
+    "TwoClientValidated": false,
+    "NativeRelease": "Unified stable-ID catalog, hand resolution, native loader preparation, state-advertisement delay before release, bounded aimed velocity and cleanup. Observer testing is required.",
+    "Networking": "Versioned capabilities, late asset retries, legacy-compatible ghost packets, independent hand position source, interpolation, opt-in projectile replicas, v1/v2 holdable snapshots and read-only menu previews.",
+    "KnownLimitations": [
+      "597 is a non-settings registration count, not a verified unique working mod count",
+      "Native projectiles depend on current game asset readiness, ownership, supported types and server acceptance",
+      "New workshops and activities have compiled but have not been played in Unity",
+      "Custom replicas require opt-in on both compatible clients; native releases are separate",
+      "Remote workshop readouts and sound are not streamed",
+      "The remaining 122 addition slots still require specifications and implementation",
+      "Malachi implementation review was blocked by Windows security"
+    ],
+    "InstalledDllSHA256": "4890E78914C1954A16559AEF760D1AF2474BF767C3DA4A1C14B3D042A092CB08",
+    "InstalledLocally": true,
+    "BuildLabel": "0.1.7-preview"
+  },
+  "Next111Revision": {
+    "Date": "2026-12-14",
+    "Scope": "111 planned preview implementations and three count-reconciliation additions built and installed locally. No commit, push or publication.",
+    "Backlog": "Final-0.1.7-next-111.json",
+    "Candidates": 111,
+    "CategoryAllocation": {
+      "Movement": 12,
+      "Rig": 8,
+      "Player": 8,
+      "Visuals": 12,
+      "Fun": 15,
+      "Holdables": 12,
+      "Room": 10,
+      "Safety": 8,
+      "Spammers": 8,
+      "Soundboard": 5,
+      "Macros": 10,
+      "Main": 3
+    },
+    "CurrentNonSettingsRegistrations": 597,
+    "ArithmeticAfter111": 708,
+    "VerifiedWorkingCount": false,
+    "HistoricalRemainingBudget": 122,
+    "HistoricalBudgetStatus": "Superseded by latest requested 111-candidate future scope; historical implementation fields retained.",
+    "Malachi": "Binary absent on recheck; prior review was metadata only, implementation review pending."
+  },
+  "CurrentPreview": {
+    "Version": "0.1.7-preview",
+    "Registrations": 962,
+    "Settings": 251,
+    "ExcludedOutsideSettingsOptions": 11,
+    "ToggleMods": 620,
+    "Actions": 80,
+    "CatalogEntries": 700,
+    "Categories": 15,
+    "PlannedAdditions": 111,
+    "ExtraAdditions": [
+      "Pendulum Lab",
+      "Color Contrast Checker",
+      "Rhythm Step Sequencer"
+    ],
+    "NewRegistrations": 114,
+    "MissingExistingEntries": 0,
+    "DuplicateNames": 0,
+    "InvalidSignatures": 0,
+    "MissingDisableHandlers": 0,
+    "WeatherAdditions": 0,
+    "Sha256": "D4F1C498336986D7A3DBF0C652384E1FC398CACD9049131FB31B43D03C2EB8FA",
+    "BuildWarnings": 0,
+    "BuildErrors": 0,
+    "RuleChecks": 158,
+    "ProtocolChecks": 40,
+    "LiveUnityValidated": false,
+    "MulticlientValidated": false,
+    "InstalledInMO": true,
+    "BackupSourceFileCount": 332,
+    "CommittedOrPushed": false
+  }
+}

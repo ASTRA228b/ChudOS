@@ -21,6 +21,13 @@ internal static class Constantss
     public const string GUID = "ChudOS.Menu";
     public const string Name = "ChudOS";
     public const string Version = "0.1.7";
+#if CHUDOS_PUBLIC_RELEASE
+    public const string Build = Version;
+    public const string DisplayVersion = Version;
+#else
+    public const string Build = "0.1.7-preview";
+    public const string DisplayVersion = "0.1.7 Preview";
+#endif
     public const string ObjectName = "ChudOS Runtime";
     public const string INFORMATION = "ChudOS by Astra";
 }

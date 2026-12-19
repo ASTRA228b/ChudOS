@@ -25,10 +25,10 @@ namespace ChudOS.Core.Managers.CustomBoards;
 
 public sealed class Changetext : MonoBehaviour
 {
-    public string COCHeadingTXT = $"{Constantss.Name} - V:{Constantss.Version}";
+    public string COCHeadingTXT = $"{Constantss.Name} - V:{Constantss.DisplayVersion}";
     public string MOTDHeadingTXT = Constantss.Name;
     public string MOTDbodyTXT =
-        $"Welcome to ChudOS V:{Constantss.Version}!\n\n" +
+        $"Welcome to ChudOS V:{Constantss.DisplayVersion}!\n\n" +
         "ChudOS is a Gorilla Tag PCVR mod menu developed to provide a customizable and easy-to-use experience.\n\n" +
         "DISCLAIMER\n" +
         "ChudOS is an independent, third-party project and is not affiliated with Gorilla Tag or Another Axiom.\n\n" +
@@ -40,7 +40,7 @@ public sealed class Changetext : MonoBehaviour
         "CONTROLS\n" +
         "VR: Left controller secondary button. Hold your wrist facing you.\n" +
         "Desktop: Press H to open the menu.\n\n" +
-        $"Version: {Constantss.Version}\nDeveloped by Astra.";
+        $"Version: {Constantss.DisplayVersion}\nDeveloped by Astra.";
 
     private const string BoardRoot = "Environment Objects/LocalObjects_Prefab/TreeRoom/";
     private static Changetext? instance;

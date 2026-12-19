@@ -23,6 +23,14 @@ internal static class GhostHands
         right = Hands[1]!.transform.position;
         return true;
     }
+    internal static bool TryGetNetworkPositions(out Vector3 left, out Vector3 right)
+    {
+        left = right = default;
+        if (!RigRuntime.Ready || !RigRuntime.SharingGhost) return false;
+        left = GTPlayer.Instance.LeftHand.controllerTransform.position;
+        right = GTPlayer.Instance.RightHand.controllerTransform.position;
+        return CreativeTools.Finite(left) && CreativeTools.Finite(right);
+    }
     [MenuButton("Ghost Hand Guides", ButtonType.Toggle, Category = "Settings", Order = 263, DefaultEnabled = true, runOption = RunOption.Once, Notify = false)]
     public static void Enable() => enabled = true;
     [MenuDisable("Ghost Hand Guides")]

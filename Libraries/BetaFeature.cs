@@ -41,7 +41,7 @@ internal abstract class BetaFeature : MonoBehaviour
     private void Update()
     {
         if (!CreativeTools.Ready) return;
-        if (session.Changed() && built) { ButtonManager.SetEnabled(Mode, false); return; }
+        if (session.Changed() && built) { if(!PersistAcrossSession){ButtonManager.SetEnabled(Mode, false); return;}SessionChanged(); }
         try
         {
             if (!built) { built = true; View = Camera.main; Setup(); }
@@ -62,6 +62,8 @@ internal abstract class BetaFeature : MonoBehaviour
         catch (Exception ex) { Debug.LogWarning("[ChudOS " + Mode + "] " + ex.Message); ButtonManager.SetEnabled(Mode, false); }
     }
     protected virtual void Setup() { }
+    protected virtual bool PersistAcrossSession => false;
+    protected virtual void SessionChanged() { }
     protected virtual void Tick() { }
     protected virtual void PhysicsTick() { }
     protected virtual void Cleanup() { }
@@ -107,7 +109,7 @@ internal abstract class BetaFeature : MonoBehaviour
     {
         var obj = new GameObject("ChudOS Label"); obj.transform.SetParent(transform, true); obj.transform.position = position;
         var label = obj.AddComponent<TextMesh>(); label.text = text; label.fontSize = 48; label.characterSize = size; label.anchor = TextAnchor.MiddleCenter;
-        label.font = Resources.GetBuiltinResource<Font>("Arial.ttf"); label.color = CreativeTools.Theme;
+        label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"); label.color = CreativeTools.Theme;
         obj.GetComponent<Renderer>().sharedMaterial = label.font.material;
         Objects.Add(obj); return label;
     }

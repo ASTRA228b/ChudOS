@@ -1,0 +1,488 @@
+{
+  "Progress": {
+    "Date": "2026-12-14",
+    "Backup": "Source Backups/ChudOS-before-final-expansion-20261214-090300",
+    "BackupVerifiedFiles": 317,
+    "GitHistoryBundleIncluded": true,
+    "PreviousDLLBackedUp": true,
+    "VersionChanged": true,
+    "OldRegistrations": 766,
+    "CurrentRegistrations": 848,
+    "SettingsRegistrations": 251,
+    "NonSettingsRegistrations": 597,
+    "AddedNonSettingsRegistrations": 78,
+    "NewlyExposedExistingActivities": 53,
+    "NewImplementations": 25,
+    "MissingOldButtonNames": 0,
+    "DuplicateButtonNames": 0,
+    "InvalidButtonMethodSignatures": 0,
+    "WeatherRegistrationsBefore": 3,
+    "WeatherRegistrationsAfter": 3,
+    "RemainingOf200AdditionBudget": 122,
+    "Verified700PlusRelease": false,
+    "BuildWarnings": 0,
+    "BuildErrors": 0,
+    "ProtocolChecks": 40,
+    "InGameValidated": false,
+    "TwoClientValidated": false,
+    "NativeRelease": "Unified stable-ID catalog, hand resolution, native loader preparation, state-advertisement delay before release, bounded aimed velocity and cleanup. Observer testing is required.",
+    "Networking": "Versioned capabilities, late asset retries, legacy-compatible ghost packets, independent hand position source, interpolation, opt-in projectile replicas, v1/v2 holdable snapshots and read-only menu previews.",
+    "KnownLimitations": [
+      "597 is a non-settings registration count, not a verified unique working mod count",
+      "Native projectiles depend on current game asset readiness, ownership, supported types and server acceptance",
+      "New workshops and activities have compiled but have not been played in Unity",
+      "Custom replicas require opt-in on both compatible clients; native releases are separate",
+      "Remote workshop readouts and sound are not streamed",
+      "The remaining 122 addition slots still require specifications and implementation",
+      "Malachi implementation review was blocked by Windows security"
+    ],
+    "InstalledDllSHA256": "4890E78914C1954A16559AEF760D1AF2474BF767C3DA4A1C14B3D042A092CB08",
+    "InstalledLocally": true,
+    "BuildLabel": "0.1.7-preview"
+  },
+  "AddedRegistrations": [
+    {
+      "Name": "Projectile Visibility",
+      "Category": "Settings",
+      "Valid": true
+    },
+    {
+      "Name": "Share Custom Projectiles",
+      "Category": "Settings",
+      "Valid": true
+    },
+    {
+      "Name": "Playback Reverb",
+      "Category": "Soundboard",
+      "Valid": true
+    },
+    {
+      "Name": "Playback Echo",
+      "Category": "Soundboard",
+      "Valid": true
+    },
+    {
+      "Name": "Playback Chorus",
+      "Category": "Soundboard",
+      "Valid": true
+    },
+    {
+      "Name": "Playback Low Pass",
+      "Category": "Soundboard",
+      "Valid": true
+    },
+    {
+      "Name": "Playback High Pass",
+      "Category": "Soundboard",
+      "Valid": true
+    },
+    {
+      "Name": "Playback Distortion",
+      "Category": "Soundboard",
+      "Valid": true
+    },
+    {
+      "Name": "Show Shared Menus",
+      "Category": "Settings",
+      "Valid": true
+    },
+    {
+      "Name": "Ski Pole Locomotion",
+      "Category": "Movement",
+      "Valid": true
+    },
+    {
+      "Name": "Roller Skates",
+      "Category": "Movement",
+      "Valid": true
+    },
+    {
+      "Name": "Charge Jump",
+      "Category": "Movement",
+      "Valid": true
+    },
+    {
+      "Name": "Directional Jump Jets",
+      "Category": "Movement",
+      "Valid": true
+    },
+    {
+      "Name": "In-Game Notepad",
+      "Category": "Main",
+      "Valid": true
+    },
+    {
+      "Name": "Task Reminders",
+      "Category": "Main",
+      "Valid": true
+    },
+    {
+      "Name": "Timed Mod Sessions",
+      "Category": "Main",
+      "Valid": true
+    },
+    {
+      "Name": "Input Event Recorder",
+      "Category": "Main",
+      "Valid": true
+    },
+    {
+      "Name": "Laser Distance Meter",
+      "Category": "Holdables",
+      "Valid": true
+    },
+    {
+      "Name": "Protractor",
+      "Category": "Holdables",
+      "Valid": true
+    },
+    {
+      "Name": "Plumb Bob",
+      "Category": "Holdables",
+      "Valid": true
+    },
+    {
+      "Name": "Drawing Compass",
+      "Category": "Holdables",
+      "Valid": true
+    },
+    {
+      "Name": "Tuning Fork",
+      "Category": "Holdables",
+      "Valid": true
+    },
+    {
+      "Name": "Star Field",
+      "Category": "Visuals",
+      "Valid": true
+    },
+    {
+      "Name": "Constellation Lines",
+      "Category": "Visuals",
+      "Valid": true
+    },
+    {
+      "Name": "Galaxy Floor",
+      "Category": "Visuals",
+      "Valid": true
+    },
+    {
+      "Name": "Saturn Ring",
+      "Category": "Visuals",
+      "Valid": true
+    },
+    {
+      "Name": "Planet Hat",
+      "Category": "Visuals",
+      "Valid": true
+    },
+    {
+      "Name": "Halo Crown",
+      "Category": "Visuals",
+      "Valid": true
+    },
+    {
+      "Name": "Supernova Pulse",
+      "Category": "Visuals",
+      "Valid": true
+    },
+    {
+      "Name": "Moon Phase Watch",
+      "Category": "Visuals",
+      "Valid": true
+    },
+    {
+      "Name": "Moonbeam",
+      "Category": "Visuals",
+      "Valid": true
+    },
+    {
+      "Name": "Starlight Beacon",
+      "Category": "Visuals",
+      "Valid": true
+    },
+    {
+      "Name": "Wrist Speedometer",
+      "Category": "Visuals",
+      "Valid": true
+    },
+    {
+      "Name": "Altitude Meter",
+      "Category": "Visuals",
+      "Valid": true
+    },
+    {
+      "Name": "Session Timer",
+      "Category": "Main",
+      "Valid": true
+    },
+    {
+      "Name": "Compass Ring",
+      "Category": "Visuals",
+      "Valid": true
+    },
+    {
+      "Name": "Aurora Ribbons",
+      "Category": "Visuals",
+      "Valid": true
+    },
+    {
+      "Name": "Black Hole Hands",
+      "Category": "Visuals",
+      "Valid": true
+    },
+    {
+      "Name": "Star Aura",
+      "Category": "Visuals",
+      "Valid": true
+    },
+    {
+      "Name": "Pocket Planet",
+      "Category": "Holdables",
+      "Valid": true
+    },
+    {
+      "Name": "Pocket Rocket Launcher",
+      "Category": "Fun",
+      "Valid": true
+    },
+    {
+      "Name": "Star Catcher",
+      "Category": "Fun",
+      "Valid": true
+    },
+    {
+      "Name": "Space Station",
+      "Category": "Visuals",
+      "Valid": true
+    },
+    {
+      "Name": "Satellites",
+      "Category": "Visuals",
+      "Valid": true
+    },
+    {
+      "Name": "Comet Flyby",
+      "Category": "Visuals",
+      "Valid": true
+    },
+    {
+      "Name": "Galaxy Band",
+      "Category": "Visuals",
+      "Valid": true
+    },
+    {
+      "Name": "Spiral Galaxy",
+      "Category": "Visuals",
+      "Valid": true
+    },
+    {
+      "Name": "Pulsar Star",
+      "Category": "Visuals",
+      "Valid": true
+    },
+    {
+      "Name": "Starship Fleet",
+      "Category": "Visuals",
+      "Valid": true
+    },
+    {
+      "Name": "Black Hole Horizon",
+      "Category": "Visuals",
+      "Valid": true
+    },
+    {
+      "Name": "Space Whale",
+      "Category": "Visuals",
+      "Valid": true
+    },
+    {
+      "Name": "Battery Meter",
+      "Category": "Main",
+      "Valid": true
+    },
+    {
+      "Name": "Hand Speed Meter",
+      "Category": "Movement",
+      "Valid": true
+    },
+    {
+      "Name": "Microphone Meter",
+      "Category": "Soundboard",
+      "Valid": true
+    },
+    {
+      "Name": "Ping Alarm",
+      "Category": "Room",
+      "Valid": true
+    },
+    {
+      "Name": "Break Reminder",
+      "Category": "Safety",
+      "Valid": true
+    },
+    {
+      "Name": "Countdown Timer",
+      "Category": "Main",
+      "Valid": true
+    },
+    {
+      "Name": "Lap Timer",
+      "Category": "Movement",
+      "Valid": true
+    },
+    {
+      "Name": "Jump Height Meter",
+      "Category": "Movement",
+      "Valid": true
+    },
+    {
+      "Name": "Air Time Meter",
+      "Category": "Movement",
+      "Valid": true
+    },
+    {
+      "Name": "Hand Tap Counter",
+      "Category": "Movement",
+      "Valid": true
+    },
+    {
+      "Name": "G-Force Meter",
+      "Category": "Movement",
+      "Valid": true
+    },
+    {
+      "Name": "Speed Graph",
+      "Category": "Movement",
+      "Valid": true
+    },
+    {
+      "Name": "World Clock",
+      "Category": "Main",
+      "Valid": true
+    },
+    {
+      "Name": "Spirit Level",
+      "Category": "Holdables",
+      "Valid": true
+    },
+    {
+      "Name": "Head Height Meter",
+      "Category": "Rig",
+      "Valid": true
+    },
+    {
+      "Name": "Room Timer",
+      "Category": "Room",
+      "Valid": true
+    },
+    {
+      "Name": "Mini Solar System",
+      "Category": "Holdables",
+      "Valid": true
+    },
+    {
+      "Name": "Planet Builder",
+      "Category": "Holdables",
+      "Valid": true
+    },
+    {
+      "Name": "Star Scope",
+      "Category": "Holdables",
+      "Valid": true
+    },
+    {
+      "Name": "Snow Globe",
+      "Category": "Holdables",
+      "Valid": true
+    },
+    {
+      "Name": "Moon Balloon",
+      "Category": "Holdables",
+      "Valid": true
+    },
+    {
+      "Name": "Spinning Top",
+      "Category": "Holdables",
+      "Valid": true
+    },
+    {
+      "Name": "Spirograph",
+      "Category": "Fun",
+      "Valid": true
+    },
+    {
+      "Name": "Keepy Uppy",
+      "Category": "Fun",
+      "Valid": true
+    },
+    {
+      "Name": "Companion Network Inspector",
+      "Category": "Room",
+      "Valid": true
+    },
+    {
+      "Name": "Pinball Table",
+      "Category": "Fun",
+      "Valid": true
+    },
+    {
+      "Name": "Table Tennis",
+      "Category": "Fun",
+      "Valid": true
+    },
+    {
+      "Name": "Shuffleboard",
+      "Category": "Fun",
+      "Valid": true
+    },
+    {
+      "Name": "Skeeball",
+      "Category": "Fun",
+      "Valid": true
+    },
+    {
+      "Name": "Whack-a-Mole",
+      "Category": "Fun",
+      "Valid": true
+    },
+    {
+      "Name": "Select Projectile",
+      "Category": "Settings",
+      "Valid": true
+    }
+  ],
+  "CurrentPreview": {
+    "Version": "0.1.7-preview",
+    "Registrations": 962,
+    "Settings": 251,
+    "ExcludedOutsideSettingsOptions": 11,
+    "ToggleMods": 620,
+    "Actions": 80,
+    "CatalogEntries": 700,
+    "Categories": 15,
+    "PlannedAdditions": 111,
+    "ExtraAdditions": [
+      "Pendulum Lab",
+      "Color Contrast Checker",
+      "Rhythm Step Sequencer"
+    ],
+    "NewRegistrations": 114,
+    "MissingExistingEntries": 0,
+    "DuplicateNames": 0,
+    "InvalidSignatures": 0,
+    "MissingDisableHandlers": 0,
+    "WeatherAdditions": 0,
+    "Sha256": "D4F1C498336986D7A3DBF0C652384E1FC398CACD9049131FB31B43D03C2EB8FA",
+    "BuildWarnings": 0,
+    "BuildErrors": 0,
+    "RuleChecks": 158,
+    "ProtocolChecks": 40,
+    "LiveUnityValidated": false,
+    "MulticlientValidated": false,
+    "InstalledInMO": true,
+    "BackupSourceFileCount": 332,
+    "CommittedOrPushed": false
+  },
+  "ImplementationReport": "Preview-implementation-report.json"
+}

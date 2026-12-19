@@ -4,6 +4,7 @@
 using ChudOS.Core.Managers;
 using ChudOS.Mods.Settings;
 using ChudOS.Stuff;
+using ChudOS.Libraries;
 using Newtonsoft.Json;
 using Photon.Pun;
 using UnityEngine;
@@ -14,6 +15,7 @@ namespace ChudOS.Mods.Holdables;
 internal sealed class SharedHoldables : MonoBehaviour
 {
     private const string EnabledKey = "chudos.holdables.enabled.v1", StateKey = "chudos.holdables.state.v1";
+    private const string StateKey2 = "chudos.holdables.state.v2";
     private static readonly LocalSlot?[] Local = new LocalSlot?[2];
     private static readonly Dictionary<string, GameObject> Custom = new(StringComparer.Ordinal);
     private static bool sharing;
@@ -55,6 +57,8 @@ internal sealed class SharedHoldables : MonoBehaviour
     {
         internal string Json = "";
         internal int CustomRevision = -1;
+        internal bool Pending;
+        internal float NextResolve;
         internal readonly RemoteSlot?[] Slots = new RemoteSlot?[2];
     }
     private sealed class RemoteSlot(GameObject model, Wire state)
@@ -65,18 +69,23 @@ internal sealed class SharedHoldables : MonoBehaviour
     }
 
     [MenuButton("Networked Holdables", ButtonType.Toggle, Category = "Settings", Order = 870, runOption = RunOption.Once, Description = "Opt in to share premade models and bounded visual replicas of holdable tools. Custom bundles must be loaded locally. Camera feeds and audio are not streamed.")]
-    public static void EnableSharing() { sharing = true; revision++; }
+    public static void EnableSharing() { sharing = true; revision++; CompanionState.Set(4, true); }
     [MenuDisable("Networked Holdables")]
-    public static void DisableSharing() { sharing = false; revision++; }
+    public static void DisableSharing() { sharing = false; revision++; CompanionState.Set(4, false); }
 
     private static readonly HashSet<string> VisualModes = new(StringComparer.Ordinal)
     {
         "Magic 8-Ball", "Dice Pair", "Glow Sticks", "Kite", "Fidget Spinner", "Slinky", "Lava Lamp", "Newtons Cradle", "Hourglass", "Pinwheel",
-        "Handheld Camera", "Squeeze Toy", "Custom Flashlight", "Measuring Tape", "Dual Hand Orbs"
+        "Handheld Camera", "Squeeze Toy", "Custom Flashlight", "Measuring Tape", "Dual Hand Orbs",
+        "Laser Distance Meter", "Protractor", "Plumb Bob", "Drawing Compass", "Tuning Fork",
+        "Magnet Wand", "Grabber Claw", "Drawing Tablet", "Pocket Abacus", "Pocket Calculator", "Signal Lantern", "Pocket Gyroscope", "Kaleidoscope", "Optical Prism", "Spring Scale", "Origami Workbench", "Puzzle Cube"
     };
     internal static void EquipVisual(object owner, int hand, string mode, GameObject model)
     {
         if (!VisualModes.Contains(mode)) return;
+        for (int i = 0; i < 2; i++)
+            if (i != hand && Local[i] is { } other && ReferenceEquals(other.Owner, owner) && other.Model == model) { Local[i] = null; revision++; }
+        if (Local[hand] is { } previous && ReferenceEquals(previous.Owner, owner) && previous.Model == model && previous.Id == "visual:" + mode) return;
         Local[hand] = new LocalSlot(owner, "visual:" + mode, model, Vector3.one, true); revision++;
     }
     internal static void RegisterCustom(string id, GameObject prefab)
@@ -100,6 +109,7 @@ internal sealed class SharedHoldables : MonoBehaviour
         if (Local[hand] is { } slot && ReferenceEquals(slot.Owner, owner)) { Local[hand] = null; revision++; }
     }
     internal static void RemoveOwner(object owner) { Remove(owner, 0); Remove(owner, 1); }
+    internal static string VisualId(int hand) => hand is >=0 and <2 && Local[hand] is { } slot && slot.Model!=null ? slot.Id : "";
 
     private void Update()
     {
@@ -114,11 +124,16 @@ internal sealed class SharedHoldables : MonoBehaviour
         for (int i = 0; i < 2; i++)
             if (Local[i] is { } slot && slot.Model == null) { Local[i] = null; revision++; }
         if (current == null) return;
+        var properties = PhotonNetwork.LocalPlayer.CustomProperties;
+        bool stalePublish = !properties.TryGetValue(EnabledKey, out var actualEnabled) || !Equals(actualEnabled, sharing) ||
+            !properties.TryGetValue(StateKey2, out var actualState) || !Equals(actualState, published);
         bool changed = lastRevision != revision || lastAppearance != ExpansionPreferences.Revision || sharing && Local.Any(s => s?.Visual == true);
-        if (changed || advertised != sharing || !publishKnown)
+        if (changed || advertised != sharing || !publishKnown || sharing && stalePublish)
         {
-            string json = sharing ? Encode() : "";
-            if (!RequiresPublish(sharing, publishKnown, json == published && advertised == sharing, PhotonNetwork.LocalPlayer.CustomProperties.ContainsKey(EnabledKey), PhotonNetwork.LocalPlayer.CustomProperties.ContainsKey(StateKey)) || PhotonNetwork.LocalPlayer.SetCustomProperties(new Hashtable { [EnabledKey] = sharing, [StateKey] = json }))
+            string legacy = "";
+            string json = sharing ? Encode(out legacy) : "";
+            if (!RequiresPublish(sharing, publishKnown, json == published && advertised == sharing && !stalePublish, properties.ContainsKey(EnabledKey), properties.ContainsKey(StateKey) && properties.ContainsKey(StateKey2)) ||
+                PhotonNetwork.LocalPlayer.SetCustomProperties(new Hashtable { [EnabledKey] = sharing, [StateKey] = legacy, [StateKey2] = json }))
             {
                 publishKnown = true; published = json; advertised = sharing; lastRevision = revision; lastAppearance = ExpansionPreferences.Revision;
             }
@@ -127,19 +142,20 @@ internal sealed class SharedHoldables : MonoBehaviour
         foreach (string key in Custom.Where(p => p.Value == null).Select(p => p.Key).ToArray()) { Custom.Remove(key); customRevision++; }
         stale.Clear();
         foreach (var pair in peers)
-            if (!current.Players.TryGetValue(pair.Key, out var player) || !Shares(player)) stale.Add(pair.Key);
+            if (ChudOS.Mods.Preview.PreviewLimits.Blocked(pair.Key) || !current.Players.TryGetValue(pair.Key, out var player) || !Shares(player)) stale.Add(pair.Key);
         foreach (int actor in stale) { ClearPeer(peers[actor]); peers.Remove(actor); }
         foreach (var player in current.Players.Values)
         {
-            if (player.IsLocal || !Shares(player)) continue;
+            if (player.IsLocal || ChudOS.Mods.Preview.PreviewLimits.Blocked(player.ActorNumber) || !Shares(player)) continue;
             if (!peers.TryGetValue(player.ActorNumber, out var peer))
             {
-                if (peers.Count >= 16) continue;
+                if (peers.Count >= Mathf.Min(64, current.MaxPlayers > 0 ? current.MaxPlayers : 64)) continue;
                 peers[player.ActorNumber] = peer = new RemotePlayer();
             }
-            string json = player.CustomProperties[StateKey] as string ?? "";
-            if (json == peer.Json && peer.CustomRevision == customRevision) continue;
+            string json = player.CustomProperties[StateKey2] as string ?? player.CustomProperties[StateKey] as string ?? "";
+            if (json == peer.Json && peer.CustomRevision == customRevision && (!peer.Pending || Time.unscaledTime < peer.NextResolve)) continue;
             peer.Json = json; peer.CustomRevision = customRevision;
+            peer.Pending = false; peer.NextResolve = Time.unscaledTime + 2f;
             var states = Decode(json);
             if (states == null) { ClearPeer(peer); continue; }
             for (int hand = 0; hand < 2; hand++)
@@ -151,12 +167,14 @@ internal sealed class SharedHoldables : MonoBehaviour
                     ApplyVisual(peer, hand, state);
                     continue;
                 }
+                if (peer.Slots[hand] is { } existing && existing.Model != null && existing.State.Id == state.Id && existing.State.Tint == state.Tint && existing.State.Original == state.Original)
+                { existing.State = state; continue; }
                 if (peer.Slots[hand]?.Model != null) Destroy(peer.Slots[hand]!.Model);
                 peer.Slots[hand] = null;
                 GameObject? prefab = null;
                 if (BuiltinHoldables.Contains(state.Id)) prefab = builtin.Get(state.Id, transform);
                 else Custom.TryGetValue(state.Id, out prefab);
-                if (prefab == null) continue;
+                if (prefab == null) { peer.Pending = true; continue; }
                 var model = Instantiate(prefab, transform); model.name = "ChudOS Shared Holdable"; model.SetActive(true);
                 foreach (var collider in model.GetComponentsInChildren<Collider>(true)) collider.enabled = false;
                 foreach (var body in model.GetComponentsInChildren<Rigidbody>(true)) { body.isKinematic = true; body.useGravity = false; }
@@ -174,7 +192,7 @@ internal sealed class SharedHoldables : MonoBehaviour
     internal static bool RequiresPublish(bool enabled, bool known, bool unchanged, bool hasEnabledKey, bool hasStateKey) =>
         !(known && unchanged) && (enabled || hasEnabledKey || hasStateKey);
     private static bool Shares(Photon.Realtime.Player player) => player.CustomProperties.TryGetValue(EnabledKey, out var value) && value is true;
-    private static string Encode()
+    private static string Encode(out string legacy)
     {
         var states = new Wire?[2];
         Color32 color = ExpansionPreferences.HoldableColor;
@@ -193,7 +211,13 @@ internal sealed class SharedHoldables : MonoBehaviour
             states[hand] = new Wire { Id = slot.Id, Original = ExpansionPreferences.OriginalHoldableColors, Tint = packed,
                 Pose = new[] { offset.x, offset.y, offset.z, rotation.x, rotation.y, rotation.z, scale.x, scale.y, scale.z } };
         }
-        return JsonConvert.SerializeObject(states);
+        string json = JsonConvert.SerializeObject(states);
+        bool restricted = false;
+        for (int hand = 0; hand < states.Length; hand++)
+            if (states[hand]?.Id is "visual:Laser Distance Meter" or "visual:Protractor" or "visual:Plumb Bob" or "visual:Drawing Compass" or "visual:Tuning Fork")
+            { states[hand] = null; restricted = true; }
+        legacy = restricted ? JsonConvert.SerializeObject(states) : json;
+        return json;
     }
     internal static Wire?[]? Decode(string json)
     {
@@ -212,19 +236,11 @@ internal sealed class SharedHoldables : MonoBehaviour
                     foreach (var part in state.Parts)
                     {
                         if (part == null || part.Shape < 0 || part.Shape > 6 || part.Pose == null || part.Pose.Length != 9) return null;
-                        for (int i = 0; i < 9; i++)
-                        {
-                            float value = part.Pose[i];
-                            if (float.IsNaN(value) || float.IsInfinity(value) || Mathf.Abs(value) > (i < 3 ? 12f : i < 6 ? 720f : 4f) || i >= 6 && value <= 0) return null;
-                        }
+                        if (!CompanionProtocol.Pose(part.Pose, 12f)) return null;
                     }
                 }
                 else if (state.Parts != null) return null;
-                for (int i = 0; i < 9; i++)
-                {
-                    float value = state.Pose[i];
-                    if (float.IsNaN(value) || float.IsInfinity(value) || Mathf.Abs(value) > (i < 3 ? 2f : i < 6 ? 720f : 4f) || i >= 6 && value <= 0f) return null;
-                }
+                if (!CompanionProtocol.Pose(state.Pose, 2f)) return null;
             }
             return states;
         }
@@ -242,10 +258,36 @@ internal sealed class SharedHoldables : MonoBehaviour
             if (shape < 0) continue;
             Vector3 position = anchor.InverseTransformPoint(renderer.transform.position), rotation = (Quaternion.Inverse(anchor.rotation) * renderer.transform.rotation).eulerAngles, scale = renderer.transform.lossyScale;
             if (position.sqrMagnitude > 144f || scale.x <= 0 || scale.y <= 0 || scale.z <= 0 || scale.x > 4 || scale.y > 4 || scale.z > 4) continue;
-            Color32 color = renderer.sharedMaterial != null && renderer.sharedMaterial.HasProperty("_Color") ? renderer.sharedMaterial.color : Color.white;
-            if (renderer.HasPropertyBlock()) { captureProperties ??= new MaterialPropertyBlock(); renderer.GetPropertyBlock(captureProperties); color = captureProperties.GetColor("_Color"); }
+            var material = renderer.sharedMaterial;
+            Color32 color = material != null && material.HasProperty("_Color") ? material.GetColor("_Color") :
+                material != null && material.HasProperty("_BaseColor") ? material.GetColor("_BaseColor") : Color.white;
+            if (renderer.HasPropertyBlock())
+            {
+                captureProperties ??= new MaterialPropertyBlock(); renderer.GetPropertyBlock(captureProperties);
+                if (captureProperties.HasColor("_Color")) color = captureProperties.GetColor("_Color");
+                else if (captureProperties.HasColor("_BaseColor")) color = captureProperties.GetColor("_BaseColor");
+            }
             float Round(float value) => Mathf.Round(value * 1000f) * 0.001f;
             parts.Add(new Part { Shape = shape, Tint = color.r << 24 | color.g << 16 | color.b << 8 | color.a, Pose = new[] { Round(position.x), Round(position.y), Round(position.z), Round(rotation.x), Round(rotation.y), Round(rotation.z), Mathf.Max(0.001f, Round(scale.x)), Mathf.Max(0.001f, Round(scale.y)), Mathf.Max(0.001f, Round(scale.z)) } });
+        }
+        foreach (var line in slot.Model.GetComponentsInChildren<LineRenderer>())
+        {
+            if (!line.enabled || line.positionCount < 2 || parts.Count >= 24) continue;
+            int stride = Mathf.Max(1, Mathf.CeilToInt(line.positionCount / (float)Mathf.Min(12, 24 - parts.Count)));
+            for (int i = 0; i < line.positionCount - (line.loop ? 0 : 1) && parts.Count < 24; i += stride)
+            {
+                int next = line.loop ? (i + stride) % line.positionCount : Mathf.Min(i + stride, line.positionCount - 1);
+                Vector3 a = line.GetPosition(i), b = line.GetPosition(next);
+                if (!line.useWorldSpace) { a = line.transform.TransformPoint(a); b = line.transform.TransformPoint(b); }
+                float length = Vector3.Distance(a, b);
+                Vector3 point = anchor.InverseTransformPoint((a + b) * .5f);
+                if (!CreativeTools.Finite(point) || point.sqrMagnitude > 144f || !CreativeTools.Finite(length) || length < .001f || length > 8f) continue;
+                var rotation = (Quaternion.Inverse(anchor.rotation) * Quaternion.FromToRotation(Vector3.up, b - a)).eulerAngles;
+                float width = Mathf.Clamp(line.startWidth, .001f, .1f);
+                Color32 tint = line.startColor;
+                parts.Add(new Part { Shape = (int)PrimitiveType.Cylinder, Tint = tint.r << 24 | tint.g << 16 | tint.b << 8 | tint.a,
+                    Pose = new[] { point.x, point.y, point.z, rotation.x, rotation.y, rotation.z, width, length * .5f, width } });
+            }
         }
         return new Wire { Id = slot.Id, Original = true, Pose = new[] { 0f, 0f, 0f, 0f, 0f, 0f, 1f, 1f, 1f }, Parts = parts.ToArray() };
     }
@@ -305,7 +347,7 @@ internal sealed class SharedHoldables : MonoBehaviour
     private void OnDestroy()
     {
         if (PhotonNetwork.InRoom && PhotonNetwork.LocalPlayer != null && advertised)
-            PhotonNetwork.LocalPlayer.SetCustomProperties(new Hashtable { [EnabledKey] = false, [StateKey] = "" });
+            PhotonNetwork.LocalPlayer.SetCustomProperties(new Hashtable { [EnabledKey] = false, [StateKey] = "", [StateKey2] = "" });
         ClearPeers(); builtin.Dispose(); Custom.Clear(); if (replicaMaterial != null) Destroy(replicaMaterial);
         Local[0] = Local[1] = null;
     }

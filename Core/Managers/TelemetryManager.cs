@@ -121,7 +121,7 @@ public sealed class TelemetryManager : MonoBehaviour
             schemaVersion = 1,
             installationId = InstallationId.Value,
             sessionId = Guid.NewGuid().ToString("D"),
-            version = Constantss.Version
+            version = Constantss.Build
         }));
 
         var operation = new CancellationTokenSource();

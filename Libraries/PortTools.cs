@@ -33,7 +33,7 @@ internal static class PortTools
         foreach (string name in PointerButtons)
             if (name != selected) ButtonManager.SetEnabled(name, false);
     }
-    private static readonly string[] PointerButtons = { "Teleport Gun", "Draw Gun", "Tag Gun", "Platform Gun", "Fly Towards Gun", "Rig Gun", "Portal Gun", "Report Gun" };
+    private static readonly string[] PointerButtons = { "Teleport Gun", "Draw Gun", "Tag Gun", "Platform Gun", "Fly Towards Gun", "Rig Gun", "Portal Gun", "Report Gun", "Mute Gun", "Magnetic Rail Grind", "Projectile Target Painter", "Projectile Ring Gate Course", "Projectile Ricochet Course", "Projectile Intercept Trainer", "Mini Tower Defense", "Co-op Route Relay", "Macro Route Gate Validator", "Rope Tension Overlay", "Rope Path Prediction" };
 
     internal static void Teleport(Vector3 bodyPosition)
     {

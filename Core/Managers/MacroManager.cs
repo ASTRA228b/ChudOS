@@ -155,6 +155,8 @@ public static partial class MacroManager
         playbackStart = CapturePlaybackStart(data.HasRigPose);
         leadIn = legacyPlayback ? 0f : data.Frames[1].Time - data.Frames[0].Time;
         playing = data;
+        PlaybackRevision++;
+        LastPlaybackApplyAt = Time.unscaledTime;
         triggerPlayback = requireTrigger;
         started = Time.unscaledTime;
         room = PhotonNetwork.CurrentRoom;
@@ -244,6 +246,7 @@ public static partial class MacroManager
             if (elapsed >= duration)
             {
                 Apply(frames[^1], frames[^1], 0f);
+                if (playing == null) return;
                 if (!MacroSettings.Loop) { Stop(); return; }
                 playbackStart = CapturePlaybackStart(playing.HasRigPose);
                 float remainder = elapsed % duration;
@@ -279,11 +282,13 @@ public static partial class MacroManager
 
     private static void Apply(Frame a, Frame b, float t, bool liveStart = false)
     {
+        LastPlaybackApplyAt = Time.unscaledTime;
         var tagger = GorillaTagger.Instance;
         Vector3 offsetA = liveStart ? Vector3.zero : playbackOffset;
         Vector3 body = Vector3.Lerp(Vector(a.Body) + offsetA, Vector(b.Body) + playbackOffset, t);
         if (playing?.HasRigPose == true && !legacyPlayback)
             body = Vector3.Lerp(Vector(a.HeadPosition) + offsetA, Vector(b.HeadPosition) + playbackOffset, t) + bodyHeadOffset;
+        if (!CorrectPlayback(ref body)) return;
         PortTools.Teleport(body);
         tagger.rigidbody.linearVelocity = Vector3.Lerp(Vector(a.Velocity), Vector(b.Velocity), t);
         tagger.leftHandTransform.SetPositionAndRotation(Vector3.Lerp(Vector(a.LeftPosition) + offsetA, Vector(b.LeftPosition) + playbackOffset, t), Quaternion.Slerp(Rotation(a.LeftRotation), Rotation(b.LeftRotation), t));

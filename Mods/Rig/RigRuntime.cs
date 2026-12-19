@@ -54,6 +54,7 @@ internal sealed class RigRuntime : MonoBehaviour
         VRRig.LocalRig.head.rigTarget != null && VRRig.LocalRig.leftHand.rigTarget != null && VRRig.LocalRig.rightHand.rigTarget != null &&
         GTPlayer.Instance.LeftHand.controllerTransform != null && GTPlayer.Instance.RightHand.controllerTransform != null;
     internal static bool InVR => XRSettings.isDeviceActive;
+    internal static bool SharingGhost => instance?.active?.Enabled == true && instance.owner is "Ghost Monke" or "Invis Monke" && !IsRigEnabled;
     internal static bool IsRigEnabled => VRRig.LocalRig != null && VRRig.LocalRig.enabled;
     internal static Vector3 RigPosition
     {

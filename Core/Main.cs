@@ -114,7 +114,9 @@ public sealed partial class Main : MonoBehaviour
         if (ButtonManager.GetButton("Menu Alignment") is { } alignment)
             ButtonManager.SetOption(alignment, 1);
         gameObject.AddComponent<ChudOS.Mods.Settings.SharedMenuPresence>();
+        gameObject.AddComponent<ChudOS.Mods.Settings.SharedMenuView>();
         gameObject.AddComponent<ChudOS.Mods.Holdables.SharedHoldables>();
+        gameObject.AddComponent<ChudOS.Mods.Spammers.SharedProjectiles>();
         gameObject.AddComponent<ChudOS.Mods.Expansion.ExperimentalRoomGuard>();
         TelemetryManager.Initialize(gameObject);
         StartCoroutine(RestoreMenuState());

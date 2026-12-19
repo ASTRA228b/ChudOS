@@ -33,8 +33,9 @@ internal static class SettingsGroups
                 "Beta4Preferences" => "Beta.4 Additions",
                 "ExperimentalRoomGuard" => "Network & Privacy",
                 "SharedHoldables" or "HoldableCatalogSettings" => "Holdables",
+                "ProjectileCatalog" or "ThrowableSpam" or "SharedProjectiles" => "Projectiles",
                 "GhostHands" or "PlayerHighlightSettings" or "OverlayMod" or "PitGeoSettings" => "Rig & Visuals",
-                "NetworkSafety" or "SafetyMods" or "SharedMenuPresence" or "TelemetrySettings" or "RoomSession" => "Network & Privacy",
+                "NetworkSafety" or "SafetyMods" or "SharedMenuPresence" or "SharedMenuView" or "TelemetrySettings" or "RoomSession" => "Network & Privacy",
                 "MenuProfiles" or "MenuPreferences" or "MenuSettings" or "PerformanceSettings" => "Menu & Profiles",
                 _ => "Other Mod Settings"
             };

@@ -1485,7 +1485,7 @@ namespace ChudOS.Mods.Expansion
             scopeCamera = new GameObject("Eclipse_StarScopeCamera").AddComponent<Camera>();
             scopeCamera.enabled = false;
             scopeCamera.targetTexture = scopeView;
-            scopeCamera.stereoTargetEye = StereoTargetEyeMask.None;
+            if (UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline == null) scopeCamera.stereoTargetEye = StereoTargetEyeMask.None;
             scopeCamera.fieldOfView = 15f;
             scopeCamera.allowHDR = false;
             scopeCamera.allowMSAA = false;

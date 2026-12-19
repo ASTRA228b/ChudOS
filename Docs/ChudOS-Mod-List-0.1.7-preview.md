@@ -1,0 +1,748 @@
+# ChudOS 0.1.7 Preview Mod List
+
+700 mods and actions across 15 categories. Settings and selectors are excluded. Preview features still need in-game testing.
+
+## Detected (19)
+
+- UpsideDown Head
+- Broken Neck
+- Backwards Head
+- Sideways Head
+- HeadBang
+- Tag Gun
+- Tag Self
+- Tag Aura
+- Tag All
+- Tag All Except
+- Selected-Player Tag Queue
+- Touch Tag
+- Defensive Touch Tag
+- Round-Start Tag Scheduler
+- PaintBrawl Aim Assist
+- PaintBrawl Shot Predictor
+- Tag Cooldown HUD
+- Tag Attempt Monitor
+- Infection Route Coach
+
+## Fun (80)
+
+- Fix Head
+- Fix All
+- Free Camera
+- Unlock FPS
+- 30 FPS
+- 60 FPS
+- Silent Hand Taps
+- 72 FPS
+- 90 FPS
+- 120 FPS
+- 144 FPS
+- 165 FPS
+- 240 FPS
+- 360 FPS
+- Reset FPS
+- Echo Race
+- Gate Runner
+- Beat Targets
+- Physics Sandbox
+- Domino Builder
+- Marble Run
+- Force Lab
+- Rope Bridge Builder
+- RC Drone
+- Boomerang
+- Paper Planes
+- Yo-Yo
+- Juggling Practice
+- Mini Bowling
+- Ring Toss
+- Virtual Darts
+- Cup Stacking
+- Air Hockey
+- Pocket Basketball
+- Rhythm Drums
+- Metronome
+- Reaction Trainer
+- Memory Pads
+- Precision Landing Challenge
+- Balance Beam Challenge
+- Laser Maze
+- Throwable Target Range
+- Theremin
+- Laser Eyes
+- Asteroid Dodge
+- Comet Squash
+- Target Pop
+- Gravity Golf
+- Constellation Connect
+- Meteor Defense
+- Gravity Billiards
+- Laser Harp
+- Domino Puzzle Challenges
+- Hand Maze
+- Tetherball
+- Pocket Rocket Launcher
+- Star Catcher
+- Spirograph
+- Keepy Uppy
+- Pinball Table
+- Table Tennis
+- Shuffleboard
+- Skeeball
+- Whack-a-Mole
+- Frisbee Golf
+- Foosball
+- Puck Curling
+- Disc Stack Puzzle
+- Sliding Tile Puzzle
+- Connect Four
+- Reversi
+- Minesweeper
+- Checkers
+- Chess Tactics
+- Battleship
+- Snake Arcade
+- Breakout Arcade
+- Treasure Hunt
+- Mini Tower Defense
+- Pendulum Lab
+
+## Holdables (44)
+
+- Holdable Browser
+- Sticky Holdables
+- Physical Holdables
+- Equip Premade Holdable
+- Handheld Camera
+- Squeeze Toy
+- Custom Flashlight
+- Measuring Tape
+- Dual Hand Orbs
+- Magic 8-Ball
+- Dice Pair
+- Glow Sticks
+- Kite
+- Fidget Spinner
+- Slinky
+- Lava Lamp
+- Newtons Cradle
+- Hourglass
+- Pinwheel
+- Pocket Planet
+- Spirit Level
+- Mini Solar System
+- Planet Builder
+- Star Scope
+- Snow Globe
+- Moon Balloon
+- Spinning Top
+- Laser Distance Meter
+- Protractor
+- Plumb Bob
+- Drawing Compass
+- Tuning Fork
+- Magnet Wand
+- Grabber Claw
+- Drawing Tablet
+- Pocket Abacus
+- Pocket Calculator
+- Signal Lantern
+- Pocket Gyroscope
+- Kaleidoscope
+- Optical Prism
+- Spring Scale
+- Origami Workbench
+- Puzzle Cube
+
+## Macros (30)
+
+- Macro Controls
+- Record Macro
+- Stop Macro
+- Play Selected Macro
+- Next Macro
+- Reload Macros
+- Open Macros Folder
+- Macro Editor
+- Macro Compare
+- Route Deviation Coach
+- Macro Playlists
+- Keyframe Markers
+- Mirrored Macro Copies
+- Reversed Macro Copies
+- Transition Blending
+- Macro Route Camera
+- Sound Marker Event Tracks
+- Lap Analytics
+- Integrity Checker
+- Format Exporter
+- Branching Macro Routes
+- Conditional Macro Triggers
+- Macro Dry Run
+- Macro Step Debugger
+- Macro Segment Retiming
+- Macro Path Simplifier
+- Macro Spatial Retargeter
+- Macro Drift Compensation
+- Macro Channel Mixer
+- Macro Route Gate Validator
+
+## Main (34)
+
+- Join Discord
+- SB Control
+- Leaderboard
+- Menu Source
+- PC Button Click
+- Jarvis
+- Jarvis GUI
+- Ask Jarvis
+- Stop Jarvis Response
+- Discord Rich Presence
+- Open Game Folder
+- Restart Game
+- Recent Mods
+- Quick Favorites Wheel
+- Dependency Inspector
+- Local Mod Activity Log
+- Session Dashboard
+- Whats New
+- Search Filters
+- Controls Cheat Sheet
+- Support Report Exporter
+- Plugin Conflict Viewer
+- Session Timer
+- Battery Meter
+- Countdown Timer
+- World Clock
+- In-Game Notepad
+- Task Reminders
+- Timed Mod Sessions
+- Input Event Recorder
+- Streamer Privacy Mode
+- Local Mod Benchmark Runner
+- Mod Dependency Graph
+- Color Contrast Checker
+
+## Movement (130)
+
+- Speed Boost
+- Low Gravity
+- Mosa Speed Boost
+- High Gravity
+- Zero Gravity
+- Dash (X)
+- Fly (X)
+- Slingshot Fly (A)
+- Up And Down
+- Iron Man
+- Trigger Fly
+- Joystick Fly (LJ)
+- Zero Grav Fly (A)
+- BarkFly (JR)(JL)
+- Velocity BarkFly (JR)(JL)
+- Hand Fly (B)
+- NoGrav SlingshotFly (B)
+- WASD Fly
+- Forzone
+- Platforms
+- Platform Spam
+- No Tag Freeze
+- Tag Freeze
+- Pull Mod
+- Wall Walk
+- Grappling Hooks
+- Rewind
+- Teleport Gun
+- Checkpoint
+- Size Changer
+- Bouncy
+- Slide Control
+- Swim Momentum
+- Rope Grab Reach
+- Hoverboard Boost
+- Glider Tuning
+- Car
+- Reverse Velocity
+- Air Brake
+- Ender Pearl
+- Invisible Platforms
+- Sticky Platforms
+- Plank Platforms
+- Custom Platforms
+- Platform Gun
+- Macros GUI
+- Long Arms
+- NoClip
+- NoClip Fly
+- Predictions
+- PitGeo
+- Drone Fly
+- Left And Right
+- Forward And Backwards
+- Velocity Movement
+- Throw
+- Double Jump
+- Fly Towards Gun
+- Punch
+- Custom Arms
+- Spider Man
+- Wall Walk V2
+- Momentum Bank
+- Surface Skate
+- Air Paddle
+- Gravity Compass
+- Landing Brake
+- Advanced Checkpoints
+- Climby Hands
+- Auto Climb
+- Bunny Hop
+- Portal Gun
+- C4
+- Hoverboards Everywhere
+- Disable Planet Zones
+- Slippery Hands
+- Solid Players
+- Solid Water
+- PC Walking
+- Airplane
+- Bird Fly
+- Bubble Locomotion
+- Zipline Launcher
+- Rideable Rockets
+- Nailgun Climbing
+- Auto Walk
+- Auto Branch
+- Air Swim
+- Controller Flick
+- Wall Kick
+- Ledge Hang
+- Parkour Vault
+- Wind Tunnel Builder
+- Moving Walkway
+- Bungee Anchor
+- Upside Down Body
+- Gorilla Legs
+- Thruster Control
+- SuperTag Yo-Yo Control
+- Extendo Stilts
+- Motorized Stilts
+- Tentacle Control
+- SuperTag Zipline Control
+- AirGrab Control
+- AirJuke Control
+- Feather Fall
+- Rope Winch Ride
+- Hand Speed Meter
+- Lap Timer
+- Jump Height Meter
+- Air Time Meter
+- Hand Tap Counter
+- G-Force Meter
+- Speed Graph
+- Ski Pole Locomotion
+- Roller Skates
+- Charge Jump
+- Directional Jump Jets
+- Hoverboard Cruise Control
+- Hoverboard Drift Assist
+- Glider Stall Recovery
+- Pogo Stick
+- Momentum Redirector
+- Brake Parachute
+- Balance Board Locomotion
+- Magnetic Rail Grind
+- Slipstream Drafting
+- Buoyancy Vest
+- Foot Pivot Turning
+- Collision Rebound Controller
+
+## OP (21)
+
+- Guardian Controls
+- Team Controls
+- Summon Lucy
+- Despawn Lucy
+- Grab Lucy
+- Move Lucy Gun
+- Freeze Lucy
+- Pet Lucy
+- Lucy Physics
+- Prop Control Gun
+- GR Trail
+- Place Block Gun
+- Block Wall Builder
+- Block Bridge Builder
+- Block Stair Builder
+- Block Edit Gun
+- Builder Blueprint Workshop
+- Elevator Director
+- Lava Round Director
+- Hit Target Director
+- PaintBrawl Match Director
+
+## Player (36)
+
+- Body Tracers
+- Bone ESP
+- 2D Box ESP
+- 3D Box ESP
+- 4D Box ESP
+- Trails ESP
+- Chams
+- Beacons
+- Voice Level Bars
+- Report Gun
+- Cosmetic Inspector
+- Player Audio Panel
+- Outline ESP
+- Voice Radar
+- Nearby Player Alert
+- FOV Cone Viewer
+- Palm Player List
+- Palm Stats
+- Player Bookmarks
+- Relative Velocity Arrows
+- Tag Threat Compass
+- Line-of-Sight Indicator
+- Player Movement Heatmap
+- Player Pose Snapshot
+- Proximity Audio Rules
+- Player Scale Labels
+- Team Roster Overlay
+- Local Player Notes
+- Mute Gun
+- Cosmetic Comparison Board
+- Consent-Based High-Five Tracker
+- Per-Player Voice Equalizer
+- Player Motion Signature
+- Player Jump Split Timer
+- Player Camera Consent Beacon
+- Player Relative Scale Preview
+
+## Rig (61)
+
+- Copy Movement Gun
+- Dance
+- Ghost Animations
+- Ghost Monke
+- Griddy
+- Invis Monke
+- Jerk Off
+- Look At Gun
+- PC Rig
+- Rec Room Rig
+- Rig Tweaks
+- Rig Tweaks V2
+- Shadow Clone Gun
+- Smooth Rig
+- Spin Bot
+- Max Quest Score
+- Evolving Cosmetic
+- Hug Gun
+- Follow Player Gun
+- Orbit Player Gun
+- Rig Gun
+- Spazz Rig
+- Spazz Hands
+- Fixed LongArms
+- Grab Rig
+- Fake Lag
+- Helicopter
+- T-Pose
+- Freeze Rig Body
+- Freeze Rig Limbs
+- Jumpscare Gun
+- Head Spin Yaw
+- Head Spin Pitch
+- Head Spin Roll
+- Pose Sequencer
+- Weeping Angel
+- Minecraft Animations
+- Chicken Rig
+- Amputate Rig
+- Floating Rig
+- Eye Contact
+- Mirrored Rig
+- Inferred Body Tracking
+- Gesture Puppet
+- Body Pose Recorder
+- Pose Echo Stack
+- Hand-Tethered Rig
+- Pose Blender
+- Distance-Driven Rig Morph
+- Spring Body
+- Gesture Emote Bindings
+- Local Motion Capture Export
+- Head Height Meter
+- Seated Rig Calibration
+- Slope-Aligned Rig
+- Prop-Aware Hand Poses
+- Upper-Body Look Limiter
+- Center-of-Mass Rig Lean
+- Joint Limit Rig
+- Pose Contact Locks
+- Breathing Rig
+
+## Room (46)
+
+- Leave
+- JoinRandom
+- JoinRandom Private
+- EU
+- US
+- USW
+- Quit Game
+- Disable Network Triggers
+- Report All
+- Key-Leave
+- Disable Quit Box
+- Disable Map Triggers
+- Reconnect
+- Cancel Reconnect
+- Join Last Room
+- JoinRoom: ASTRA
+- JoinRoom: CHUDOS
+- Reauthenticate
+- Favorite Rooms
+- Room History
+- Join Clipboard Room
+- Copy Room Code
+- ChudOS Lobby Viewer
+- Ping History Graph
+- Zone Population Panel
+- Mode Capability Panel
+- Host Migration History
+- Session Event Timeline
+- Connection Quality Monitor
+- Elevator Arrival Alert
+- Map Loading Monitor
+- ChudOS Ready Check
+- Shared Waypoints
+- Ping Alarm
+- Room Timer
+- Companion Network Inspector
+- Team Draft Board
+- Room Tournament Bracket
+- Lobby Turn Queue
+- Room Vote Board
+- Synchronized Start Clock
+- Co-op Route Relay
+- Shared Challenge Board
+- Room Playlist
+- Opt-In Room Bulletin
+- Party Rejoin Coordinator
+
+## Safety (50)
+
+- Disable Movement
+- Disable All Mods
+- Stop All Sounds
+- Close All Windows
+- Return Home
+- Leave Room
+- No Finger Gestures
+- Fake Valve Tracking
+- Hide Mode Selector
+- Room Status
+- Check My Nickname
+- Random Nickname
+- Custom Nickname
+- Name On Room Leave
+- Nickname Length Alert
+- Report Proximity Alert
+- Visualize Report Zone
+- Auto GC (60s)
+- Fake Power Off
+- Fake Report Overlay
+- Anti Lurker (Local)
+- Clear My Buffered RPCs
+- Anti Report Disconnect
+- RPC Protection
+- Mod Error Protection
+- Disable Mods On Leave
+- Rapid Master Protection
+- Reset Temporary Mod State
+- Custom Anti-Report
+- Mod Health Monitor
+- Copy Pose Data
+- Block Overload Recovery
+- Impact Sound Limiter
+- Projectile Visual Limiter
+- Audio Peak Limiter
+- Physics State Watchdog
+- Room Cleanup Audit
+- Spawn Safety Probe
+- Experimental Readiness Check
+- Restore Last Stable Pose
+- Local Stress-Test Lab
+- Break Reminder
+- Photosensitivity Guard
+- Stuck Input Recovery
+- Rolling Audio Level Meter
+- Frame Spike Capture
+- Replica Quarantine
+- Controller Loss Fail-Safe
+- Local Content Import Validator
+- Render Budget Guard
+
+## Soundboard (41)
+
+- Play / Stop
+- Next Sound
+- Autoplay
+- Repeat
+- Shuffle
+- Open Soundboard GUI
+- Reload Sounds
+- Download YouTube Audio
+- Download Clipboard Audio
+- Desktop Media Play / Pause
+- Desktop Media Next
+- Desktop Media Previous
+- Sound Bindings
+- Mute Other Players
+- Microphone Mute
+- Beat Halo
+- Microphone Echo
+- Refresh Microphone
+- Playlist Editor
+- Sound Favorites
+- Playback Queue
+- Crossfade
+- Per-Clip Gain
+- Loudness Normalization
+- Clip Trimming
+- Fade In Out
+- A-B Looping
+- Microphone Noise Gate
+- Microphone Meter
+- Playback Reverb
+- Playback Echo
+- Playback Chorus
+- Playback Low Pass
+- Playback High Pass
+- Playback Distortion
+- Playback Equalizer
+- Playback Compressor
+- Speech Ducking
+- Beat-Synced Sample Pads
+- Audio Cue Sheet
+- Rhythm Step Sequencer
+
+## Spammers (27)
+
+- Snowball Spam
+- Water Balloon Spam
+- Throwable Status
+- Projectile Gun
+- Projectile Pattern Emitter
+- Impact Painter
+- Bubble Wand
+- Confetti Cannon
+- Firework Sequencer
+- Block Trail
+- Block Fountain
+- Block Ring Brush
+- Block Spiral Brush
+- SuperTag Item Emitter
+- SuperTag Item Gun
+- Blaster Pattern Emitter
+- Impact Sound Sequencer
+- Water Splash Brush
+- Custom Projectile Formation Designer
+- Projectile Target Painter
+- Projectile Ricochet Course
+- Projectile Catch Challenge
+- Projectile Ring Gate Course
+- Projectile Replay Trails
+- Projectile Material Gallery
+- Projectile Intercept Trainer
+- Projectile Range Calibrator
+
+## Visuals (79)
+
+- Hide Fog
+- Visual Info
+- Name Tags
+- Overlay
+- Jump Predictions
+- Show Room Triggers
+- Draw Gun
+- Hide Head Cosmetics
+- Fire Fists
+- Forest Lightning
+- Nebula Storm
+- Black Hole
+- White Hole
+- Random Domain
+- No Leaves
+- Momentum Ribbon
+- Contact Sparks
+- Landing Pulse
+- Smooth Desktop Camera
+- Minimap
+- World Mirror
+- Fullbright
+- Underwater Vision
+- Skybox Editor
+- Surface Inspector
+- Wind Barrier Viewer
+- Projectile Trajectory Preview
+- Photo Mode
+- Camera Dolly
+- NPC Tracker
+- Resource Tracker
+- Optimize Game
+- Star Footprints
+- Orbiting Moons
+- Asteroid Belt
+- Constellation Sky
+- Parallax Tunnel
+- Surface Grid Overlay
+- Light Source Viewer
+- Photo Composition Grid
+- Movement Heatmap
+- Depth Slice Viewer
+- Star Field
+- Constellation Lines
+- Galaxy Floor
+- Saturn Ring
+- Planet Hat
+- Halo Crown
+- Supernova Pulse
+- Moon Phase Watch
+- Moonbeam
+- Starlight Beacon
+- Wrist Speedometer
+- Altitude Meter
+- Compass Ring
+- Aurora Ribbons
+- Black Hole Hands
+- Star Aura
+- Space Station
+- Satellites
+- Comet Flyby
+- Galaxy Band
+- Spiral Galaxy
+- Pulsar Star
+- Starship Fleet
+- Black Hole Horizon
+- Space Whale
+- Echolocation
+- Motion Comfort Vignette
+- Accessibility Contrast Mode
+- Waterline Visualizer
+- Rope Tension Overlay
+- Collision Normal Field
+- Bounce Trajectory Planner
+- World Audio Spectrum
+- Occlusion Frustum Viewer
+- Rope Path Prediction
+- Terrain Contour Scanner
+- Hand Motion Vector Field
+
+## Weather (2)
+
+- No Rain
+- Snow Control

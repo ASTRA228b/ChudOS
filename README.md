@@ -4,15 +4,15 @@
 
 # ChudOS
 
-> **Latest public release: [0.1.7 Beta.7](https://github.com/ASTRA228b/ChudOS/releases/tag/v0.1.7-beta.7).** ChudOS remains in beta. The new desktop companion layout still needs in-game verification.
+> **0.1.7 Preview is available [here](https://github.com/ASTRA228b/ChudOS/releases/tag/v0.1.7-preview).** This is a preview of the final update. New features still need in-game and multiplayer testing.
 
 **Gorilla Tag mod menu — made by Astra.**
 
 ChudOS is a customizable mod menu for **Gorilla Tag on Windows PCVR**, with an in-game VR menu and mouse controls on desktop. Movement tools, player visuals, rig mods, music, macros, and local holdables are brought together in one menu.
 
-**V0.1.5 Final includes 597 menu buttons**, covering mods, settings, and actions. The total includes **284 toggles outside Settings, 78 actions, 11 selectors, and 224 Settings entries**.
+**0.1.7 Preview includes 700 mods and actions**, excluding settings and selectors. The full catalog has 962 buttons, including 251 settings and 11 other selectors. This is a catalog count, and live testing is still needed.
 
-[Download V0.1.5](https://github.com/ASTRA228b/ChudOS/releases/tag/v0.1.5) · [Full button list and menu notes](MENUNOTES.md)
+[Download 0.1.7 Preview](https://github.com/ASTRA228b/ChudOS/releases/tag/v0.1.7-preview) · [Preview release notes](Docs/Release-0.1.7-preview.md) · [Full button list and menu notes](MENUNOTES.md)
 
 ## What's in the menu
 
@@ -80,7 +80,7 @@ To report compatibility, include the mod version, Windows version, headset, cont
 ## Installation
 
 1. Set up BepInEx for the Windows PC version of Gorilla Tag.
-2. Download **ChudOS.dll** from the [0.1.7 Beta.7 release](https://github.com/ASTRA228b/ChudOS/releases/tag/v0.1.7-beta.7).
+2. Download **ChudOS.dll** from the [0.1.7 Preview release](https://github.com/ASTRA228b/ChudOS/releases/tag/v0.1.7-preview).
 3. Replace your previous ChudOS DLL in `Gorilla Tag/BepInEx/plugins`. Remove duplicate ChudOS copies from subfolders.
 4. Restart Gorilla Tag.
 

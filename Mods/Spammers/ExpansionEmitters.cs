@@ -13,12 +13,9 @@ internal sealed class ExpansionEmitters : BetaFeature
 {
     private sealed class Particle { internal GameObject Object = null!; internal Vector3 Velocity; internal float Born, Life; internal bool Rocket; }
     private readonly List<Particle> particles = new();
-    private readonly Dictionary<SlingshotProjectile, int> projectiles = new();
-    private readonly List<SlingshotProjectile> returned = new();
     private readonly Queue<GameObject> marks = new();
-    private static int sequence;
     private int pattern;
-    private float nextNotice, nextBurst, nextPrune;
+    private float nextNotice, nextBurst;
     private Rect window = new(110, 90, 330, 160);
     protected override void Setup()
     {
@@ -38,7 +35,11 @@ internal sealed class ExpansionEmitters : BetaFeature
             if (firing && now >= nextAction && !ChudOS.Core.Main.IsMenuOpen)
             {
                 nextAction = now + ExpansionSettings.EmitterInterval;
-                if (Mode == "Projectile Gun") Launch(CreativeTools.Right.position, (point - CreativeTools.Right.position).normalized * ExpansionSettings.ToyPower);
+                if (Mode == "Projectile Gun")
+                {
+                    Vector3 hand = ThrowableSpam.LeftHand ? CreativeTools.Left.position : CreativeTools.Right.position;
+                    Launch(hand, (point - hand).normalized * ExpansionSettings.ToyPower);
+                }
                 else
                 {
                     var mark = Shape("Impact Mark (Local)", PrimitiveType.Cylinder, point + GunLib.LastHit.normal * 0.005f, new Vector3(0.16f, 0.004f, 0.16f));
@@ -50,7 +51,7 @@ internal sealed class ExpansionEmitters : BetaFeature
         else if ((InputLib.RightTrigger || UnityEngine.InputSystem.Mouse.current?.leftButton.isPressed == true) && now >= nextAction && !ChudOS.Core.Main.IsMenuOpen)
         {
             nextAction = now + ExpansionSettings.EmitterInterval;
-            Vector3 p = CreativeTools.Right.position;
+            Vector3 p = Mode == "Projectile Pattern Emitter" && ThrowableSpam.LeftHand ? CreativeTools.Left.position : CreativeTools.Right.position;
             if (Mode == "Projectile Pattern Emitter")
             {
                 Vector3 velocity = pattern == 0 ? Vector3.up * ExpansionSettings.ToyPower + UnityEngine.Random.insideUnitSphere * 2f : pattern == 1 ? Vector3.down * 3f : new Vector3(Mathf.Cos(now * 3f), 0.3f, Mathf.Sin(now * 3f)) * ExpansionSettings.ToyPower;
@@ -76,12 +77,6 @@ internal sealed class ExpansionEmitters : BetaFeature
             particle.Object.transform.Rotate(new Vector3(20, 40, 60) * dt, Space.Self);
             if (Mode == "Bubble Wand" && age > 0.2f && (Vector3.Distance(particle.Object.transform.position, CreativeTools.Left.position) < 0.15f || Vector3.Distance(particle.Object.transform.position, CreativeTools.Right.position) < 0.15f)) particle.Object.SetActive(false);
         }
-        if (now >= nextPrune)
-        {
-            nextPrune = now + 0.25f; returned.Clear();
-            foreach (var pair in projectiles) if (pair.Key == null || !pair.Key.gameObject.activeSelf || pair.Key.myProjectileCount != pair.Value || pair.Key.projectileOwner != null) returned.Add(pair.Key!);
-            foreach (var projectile in returned) projectiles.Remove(projectile);
-        }
     }
     private void Emit(Vector3 position, Vector3 velocity, float life, float scale, bool rocket)
     {
@@ -94,21 +89,8 @@ internal sealed class ExpansionEmitters : BetaFeature
     }
     private void Launch(Vector3 position, Vector3 velocity)
     {
-        if (projectiles.Count >= ExpansionSettings.GeometryLimit) return;
-        var maker = SnowballMaker.rightHandInstance;
-        var throwable = maker?.snowballs?.FirstOrDefault(s => s != null && s.projectilePrefab != null);
-        if (throwable == null || ObjectPools.instance == null)
-        {
-            if (Time.unscaledTime >= nextNotice) { nextNotice = Time.unscaledTime + 8f; CreativeTools.Notice("Local projectile preview requires a loaded throwable prefab. Use a native throwable first."); }
-            return;
-        }
-        GameObject obj = ObjectPools.instance.Instantiate(throwable.projectilePrefab, true);
-        if (obj == null) return;
-        var projectile = obj.GetComponent<SlingshotProjectile>();
-        if (projectile == null) { ObjectPools.instance.Destroy(obj); return; }
-        // A local preview deliberately emits no room message and claims no network visibility.
-        projectile.Launch(position, Vector3.ClampMagnitude(velocity, 30f), null!, false, false, ++sequence, 1f, true, CreativeTools.Theme);
-        projectiles[projectile] = projectile.myProjectileCount;
+        if (!SharedProjectiles.Launch(position, velocity) && Time.unscaledTime >= nextNotice)
+        { nextNotice = Time.unscaledTime + 8f; CreativeTools.Notice(SharedProjectiles.Status); }
     }
     private void OnGUI()
     {
@@ -118,11 +100,12 @@ internal sealed class ExpansionEmitters : BetaFeature
     {
         MenuHelper.Label("Pattern: " + (pattern == 0 ? "Fountain" : pattern == 1 ? "Rain" : "Orbit"));
         if (MenuHelper.Button("Next Pattern")) pattern = (pattern + 1) % 3;
-        MenuHelper.Label("Local preview only. Hold RT / LMB with the menu closed."); GUI.DragWindow();
+        MenuHelper.Label(SharedProjectiles.Status);
+        MenuHelper.Label("Hold RT / LMB with the menu closed. Native releases start at your hand."); GUI.DragWindow();
     }
     protected override void Cleanup()
     {
-        foreach (var pair in projectiles) if (pair.Key != null && pair.Key.gameObject.activeSelf && pair.Key.myProjectileCount == pair.Value && pair.Key.projectileOwner == null && ObjectPools.instance != null) ObjectPools.instance.Destroy(pair.Key.gameObject);
-        projectiles.Clear(); GunLib.Hide();
+        if (Mode is "Projectile Gun" or "Projectile Pattern Emitter") ProjectileCatalog.CancelPending();
+        GunLib.Hide();
     }
 }

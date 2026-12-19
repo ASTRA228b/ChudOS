@@ -60,7 +60,7 @@ internal sealed class Beta4Dashboard : ExpansionWindowFeature
         switch (Mode)
         {
             case "Session Dashboard":
-                rows.Add($"ChudOS {ChudOS.Stuff.Constantss.Version} beta.4 | FPS {1f / Mathf.Max(Time.unscaledDeltaTime, 0.001f):F0}");
+                rows.Add($"ChudOS {ChudOS.Stuff.Constantss.DisplayVersion} | FPS {1f / Mathf.Max(Time.unscaledDeltaTime, 0.001f):F0}");
                 rows.Add($"Ping {ping}ms | Enabled mods {enabledBefore.Count} | Managed memory {GC.GetTotalMemory(false) / 1048576} MB");
                 break;
             case "Dependency Inspector":
@@ -162,7 +162,7 @@ internal sealed class Beta4Dashboard : ExpansionWindowFeature
         if (Mode == "Support Report Exporter" && MenuHelper.Button("Save Local Support Report"))
         {
             string path = Path.Combine(FileManager.RootFolder, "SupportReport.json");
-            File.WriteAllText(path, JsonConvert.SerializeObject(new { version = "0.1.7-beta.4", game = Application.version, fps = 1f / Mathf.Max(Time.unscaledDeltaTime, 0.001f), plugins = Chainloader.PluginInfos.Values.Select(p => new { p.Metadata.Name, version = p.Metadata.Version.ToString() }), enabled = enabledBefore.ToArray() }, Formatting.Indented));
+            File.WriteAllText(path, JsonConvert.SerializeObject(new { version = ChudOS.Stuff.Constantss.Build, game = Application.version, fps = 1f / Mathf.Max(Time.unscaledDeltaTime, 0.001f), plugins = Chainloader.PluginInfos.Values.Select(p => new { p.Metadata.Name, version = p.Metadata.Version.ToString() }), enabled = enabledBefore.ToArray() }, Formatting.Indented));
             CreativeTools.Notice("Saved " + path);
         }
         if (Mode == "ChudOS Ready Check" && PhotonNetwork.InRoom && MenuHelper.Button("Toggle My Ready State")) PhotonNetwork.LocalPlayer.SetCustomProperties(new Hashtable { ["chudos.ready.v1"] = PhotonNetwork.LocalPlayer.CustomProperties["chudos.ready.v1"] is not true });

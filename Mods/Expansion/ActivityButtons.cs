@@ -4,7 +4,7 @@ using ChudOS.Libraries;
 using ChudOS.Stuff;
 using UnityEngine;
 namespace ChudOS.Mods.Expansion;
-internal sealed class ActivityFeature : BetaFeature
+internal sealed partial class ActivityFeature : BetaFeature
 {
     private (Action Tick, Action Stop) activity;
     private static int active;
@@ -36,8 +36,14 @@ internal sealed class ActivityFeature : BetaFeature
     };
     protected override void Setup()
     {
-        activity = Activities[Mode]; active++; counted = true;
-        Beta4Activities.ResetToys(); Beta4Activities.ResetArcade();
+        activity = Activities[Mode];
+        if (active == 0) { Beta4Activities.ResetToys(); Beta4Activities.ResetArcade(); Beta4Activities.ResetState(); }
+        if (Mode == "Session Timer") Beta4Activities.StartSessionTimer();
+        if (Mode == "Star Catcher") Beta4Activities.StartStarCatcher();
+        if (Mode == "Break Reminder") Beta4Activities.EnableBreakReminder();
+        if (Mode == "Countdown Timer") Beta4Activities.EnableCountdownTimer();
+        if (Mode == "Lap Timer") Beta4Activities.EnableLapTimer();
+        active++; counted = true;
         ChudOS.Mods.Holdables.SharedHoldables.EquipVisual(this, ChudOS.Mods.Settings.ExpansionPreferences.LeftHand ? 0 : 1, Mode, gameObject);
     }
     protected override void Tick()
